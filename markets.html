@@ -46,7 +46,7 @@ const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Chee
 ['Weapon +1 (uncommon)',40000,3,'DMG'],['Bag of Holding (uncommon)',40000,3,'DMG'],['Cloak of Protection (uncommon)',40000,3,'DMG'],['Boots of Elvenkind (uncommon)',40000,3,'DMG'],['Cloak of Elvenkind (uncommon)',40000,3,'DMG'],['Goggles of Night (uncommon)',40000,3,'DMG'],['Rope of Climbing (uncommon)',40000,3,'DMG'],['Wand of Magic Missiles (uncommon)',40000,3,'DMG'],['Wand of Secrets (uncommon)',40000,3,'DMG'],['Immovable Rod (uncommon)',40000,3,'DMG'],['Alchemy Jug (uncommon)',40000,3,'DMG'],['Driftglobe (uncommon)',40000,3,'DMG'],['Pearl of Power (uncommon)',40000,3,'DMG'],['Brooch of Shielding (uncommon)',40000,3,'DMG'],['Lantern of Revealing (uncommon)',40000,3,'DMG'],
 ['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',400000,4,'DMG'],
 ['Weapon +3 (very rare)',4000000,4,'DMG'],['Armor +2 (very rare)',4000000,4,'DMG'],['Armor +3 (legendary)',20000000,4,'DMG'],['Vorpal Sword (legendary)',20000000,4,'DMG']]), ...mkI('magic',[
-['Trident of Fish Command (uncommon)',40000,3,'DMG'],['Sentinel Shield (uncommon)',40000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',133333,3,'DMG'],['Adamantine Armor (uncommon)',133333,3,'DMG'],['Slippers of Spider Climbing (uncommon)',40000,3,'DMG'],['Stone of Good Luck (uncommon)',40000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',166667,3,'DMG'],
+['Sentinel Shield (uncommon)',40000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',133333,3,'DMG'],['Adamantine Armor (uncommon)',133333,3,'DMG'],['Slippers of Spider Climbing (uncommon)',40000,3,'DMG'],['Stone of Good Luck (uncommon)',40000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',166667,3,'DMG'],
 ['Sun Blade (rare)',400000,4,'DMG'],['Ring of Free Action (rare)',400000,4,'DMG']]),
 ...mkI('potion',[
 ['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG']])];
@@ -123,9 +123,9 @@ const CITIES=[
 ['The Phantom Thread','The Noble Ring','Elf tailor Erith sells fine clothes, silk, and perfume',['gear'],'clothes, fine|clothes, traveler|silk|perfume|blanket','clothes of|cloak of|boots of elven'],
 ['The Velvet Room','The Noble Ring','Private members club run by Lord Vale',['food','lodging'],'wine, fine|meal, wealthy|meal, comfortable|aristo',''],
 ['The Deep Cellar','The Noble Ring','Wine merchant Aldric sells fine wines',['food'],'wine|ale',''],
-['South Quay Shipwrights','The Colossus','Human shipwright Quan builds hulls and boats',['gear'],'boat|ship|rowboat|rope','trident of|cap of water|ring of water'],
-['The Salted Mug','The Colossus','Dockside tavern run by Meg, a sailor turned tavernkeep',['food','lodging'],'ale|meal|poor|wine',''],
-['The Tide Market','The Colossus','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]}]; // end of shops, end of the Towns city, end of CITIES
+['South Quay Shipwrights','The Harbor','Human shipwright Quan builds hulls and boats',['gear'],'boat|ship|rowboat|rope','cap of water|ring of water'],
+['The Salted Mug','The Harbor','Dockside tavern run by Meg, a sailor turned tavernkeep',['food','lodging'],'ale|meal|poor|wine',''],
+['The Tide Market','The Harbor','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]}]; // end of shops, end of the Towns city, end of CITIES
 const K2='amoxPlayerMarket1'; // kept so existing saved DM prices still load
 let CITY=CITIES[0]; // the city whose shops and prices are showing
 const DIST=()=>[...new Set(CITY.shops.map(s=>s[1]))]; // districts in this city
@@ -134,6 +134,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(K2)||'{}'))}catch(e){}
 if(!CITIES[S.city])S.city=0;CITY=CITIES[S.city];if(S.shop>=CITY.shops.length)S.shop=0;
 if(S.tab!='s'&&S.tab!='f')S.tab='s'; // older saves may point at the removed ledger tab
 const save=()=>{try{localStorage.setItem(K2,JSON.stringify({city:S.city,tab:S.tab,shop:S.shop,dist:S.dist,dm:S.dm}))}catch(e){}};
+try{const qp=new URLSearchParams(location.search).get('city');if(qp){const ci=CITIES.findIndex(c=>c.name.toLowerCase()===qp.toLowerCase());if(ci>=0&&ci!==S.city){S.city=ci;S.shop=0;S.dist='all';S.cat='all';S.q='';CITY=CITIES[ci];save();}}}catch(e){}
 if(S.buy!==undefined||S.pl!==undefined){delete S.buy;delete S.pl;save();} // drop purchases from older saves
 const ITEMS=()=>B.concat(S.dm.cu||[]),rx=r=>new RegExp(r,'i');
 function loc(t,c){const g=t.flags;let m=1;if(g.includes('f')&&c=='food')m*=.8;if(g.includes('p')&&(c=='food'||c=='gear'))m*=.9;if(g.includes('m')&&(c=='weapon'||c=='armor'))m*=.85;if(g.includes('r'))m*=1.2;if(g.includes('w')&&c=='food')m*=1.5;if(g.includes('x')&&c=='food')m*=1.3;if(g.includes('e')&&(c=='potion'||c=='magic'))m*=.9;if(g.includes('b')&&c=='lodging')m*=1.25;return m}
