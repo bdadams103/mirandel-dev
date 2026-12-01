@@ -162,7 +162,7 @@ function showCard(i){var ex=cards.querySelector('[data-i="'+i+'"]');if(ex)return
  var h=document.createElement("h2");h.textContent=p[0];var s=document.createElement("small");s.textContent=p[3];var t=document.createElement("p");t.textContent=p[4];
  var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Close");x.onclick=function(){c.remove();mark()};
  c.append(h,s,t,x);cards.appendChild(c);
- (LINKS[p[0]]||[]).forEach(function(l){var a=document.createElement("a");a.className="citylink";a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];c.appendChild(a)});while(cards.children.length>3)cards.firstChild.remove();mark()}
+ (LINKS[p[0]]||[]).forEach(function(l){var a=document.createElement("a");a.className="citylink";a.href=l[1];a.textContent=l[0];c.appendChild(a)});while(cards.children.length>3)cards.firstChild.remove();mark()}
 function mark(){var on={};[].forEach.call(cards.children,function(c){on[c.dataset.i]=1});[].forEach.call(world.querySelectorAll(".pin"),function(d){d.classList.toggle("on",!!on[d.dataset.i])})}
 // route plotting
 function addPt(x,y){pts.push([x,y]);drawRoute()}
