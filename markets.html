@@ -47,7 +47,7 @@ const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Chee
 ['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',400000,4,'DMG'],
 ['Weapon +3 (very rare)',4000000,4,'DMG'],['Armor +2 (very rare)',4000000,4,'DMG'],['Armor +3 (legendary)',20000000,4,'DMG'],['Vorpal Sword (legendary)',20000000,4,'DMG']]), ...mkI('magic',[
 ['Sentinel Shield (uncommon)',40000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',133333,3,'DMG'],['Adamantine Armor (uncommon)',133333,3,'DMG'],['Slippers of Spider Climbing (uncommon)',40000,3,'DMG'],['Stone of Good Luck (uncommon)',40000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',166667,3,'DMG'],
-['Sun Blade (rare)',400000,4,'DMG'],['Ring of Free Action (rare)',400000,4,'DMG']]),
+['Sun Blade (rare)',400000,4,'DMG'],['Ring of Free Action (rare)',400000,4,'DMG'],['Broom of Flying (uncommon)',40000,3,'DMG'],['Mizzium Apparatus (uncommon)',40000,3,'GGR'],['Gloves of Thievery (uncommon)',40000,3,'DMG'],['Ring of Spell Storing (rare)',400000,4,'DMG']]),
 ...mkI('potion',[
 ['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG']])];
 // ---- EDIT HERE: cities and shops -----------------------------------
@@ -109,7 +109,7 @@ const CITIES=[
 ['The Stout Oak','The Commons','Cheap tavern run by Thatch, a former sailor',['food','lodging'],'ale|meal|poor',''],
 ['Hearthside Bakery','The Commons','Halfling baker Brin sells dense rye loaves, cheese, and meals',['food'],'bread|cheese|meal|ration',''],
 ['Commons General Store','The Commons','Olivar sells everyday goods for the road and the home',['food','gear','potion'],'ration|bread|cheese|meat|ale|waterskin|bedroll|backpack|rope|torch|tinder|mess|blanket|clothes, common|lantern|oil|potion of healing|antitoxin',''],
-['The Second Chance','The Commons','Pawnshop run by Silas, a thin man',['gear','weapon','armor'],'dagger|shortsword|club|mace|handaxe|spear|quarterstaff|leather|hide|shield|lock|thieves|crowbar|manacles|spyglass','cloak|boots of elven|bag of|goggles|rope of climbing|slippers'],
+['The Second Chance','The Commons','Pawnshop run by Silas, a thin man',['gear','weapon','armor'],'dagger|shortsword|club|mace|handaxe|spear|quarterstaff|leather|hide|shield|lock|thieves|crowbar|manacles|spyglass','cloak|boots of elven|bag of|goggles|rope of climbing|slippers|gloves'],
 ['Emberforge Smithy','The Merchant Ring','Dwarven smith Durnan runs a forge',['weapon','armor'],'','weapon +|armor +|mithral|adamantine|flame tongue|sentinel|gauntlets|sun blade'],
 ['Silverleaf Apothecary','The Merchant Ring','Elven apothecary run by Alyra',['potion','gear'],'potion|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|brooch'],
 ['The Needle','The Merchant Ring','Tailor Maren sells clothes, blankets, tents, and bedrolls',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak'],
@@ -118,7 +118,7 @@ const CITIES=[
 ['The Merchant\'s Rest','The Merchant Ring','Inn run by Hobb, a stout innkeeper',['food','lodging'],'ale|wine|meal|comfort|wealthy|modest|stabl',''],
 ['The Full Purse','The Merchant Ring','Merchants\' tavern run by Greta, a half-orc woman',['food','lodging'],'ale|wine|meal|comfort|wealthy',''],
 ['Brightstone Jewelers','The Merchant Ring','Gnome jeweler Leah sells gems and jewelry',['gear'],'gem|holy symbol|perfume|spyglass','brooch|pearl|ring of|amulet|stone of'],
-['The Curious Shelf','The Merchant Ring','Tiefling dealer Marlowe sells curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of|rope of climbing|slippers|boots of striding'],
+['The Curious Shelf','The Merchant Ring','Tiefling dealer Marlowe sells curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of|rope of climbing|slippers|boots of striding|broom|mizzium'],
 ['The Gilded Gem','The Noble Ring','Jeweler Mirelle sells gems to the nobles of the ring',['gear'],'gem|holy symbol|perfume|clothes, fine','brooch|pearl|ring of|amulet|stone of|cloak of protection'],
 ['The Phantom Thread','The Noble Ring','Elf tailor Erith sells fine clothes, silk, and perfume',['gear'],'clothes, fine|clothes, traveler|silk|perfume|blanket','clothes of|cloak of|boots of elven'],
 ['The Velvet Room','The Noble Ring','Private members club run by Lord Vale',['food','lodging'],'wine, fine|meal, wealthy|meal, comfortable|aristo',''],
