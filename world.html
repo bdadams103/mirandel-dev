@@ -161,10 +161,11 @@ view.addEventListener("wheel",function(e){e.preventDefault();var r=view.getBound
 // regional map hotspot
 function inRegion(cx,cy){var m=toMap(cx,cy),bx=m[0]*BX/W,by=m[1]*BY/H;return bx>=REGION.x0&&bx<=REGION.x1&&by>=REGION.y0&&by<=REGION.y1}
 function openRegion(){location.href=REGION_URL}   // new tab; if the browser blocks it, open in this tab instead
+var pinsOn=true; // false when the Pins switch is off; hides the region hotspot too
 var rb=document.createElement("div");rb.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffd36b;background:rgba(255,211,107,.08);left:"+REGION.x0*W/BX+"px;top:"+REGION.y0*H/BY+"px;width:"+(REGION.x1-REGION.x0)*W/BX+"px;height:"+(REGION.y1-REGION.y0)*H/BY+"px";
 var rl=document.createElement("span");rl.textContent="Click to open the regional map";rl.style.cssText="position:absolute;left:8px;top:8px;transform-origin:0 0;transform:scale(var(--inv));background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:13px;border:1px solid var(--rule);white-space:nowrap";rb.appendChild(rl);world.appendChild(rb);
-view.addEventListener("pointermove",function(e){if(Object.keys(ptr).length||e.pointerType!=="mouse")return;var on=!plot&&!e.target.closest(".pin")&&inRegion(e.clientX,e.clientY);rb.style.display=on?"block":"none";view.style.cursor=on?"pointer":""});
-view.addEventListener("click",function(e){if(moved||plot||e.target.closest(".pin"))return;if(inRegion(e.clientX,e.clientY))openRegion()});
+view.addEventListener("pointermove",function(e){if(Object.keys(ptr).length||e.pointerType!=="mouse")return;var on=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion(e.clientX,e.clientY);rb.style.display=on?"block":"none";view.style.cursor=on?"pointer":""});
+view.addEventListener("click",function(e){if(moved||plot||!pinsOn||e.target.closest(".pin"))return;if(inRegion(e.clientX,e.clientY))openRegion()});
 view.addEventListener("pointerleave",function(){rb.style.display="none";view.style.cursor=""});
 // info cards
 function showCard(i){var ex=cards.querySelector('[data-i="'+i+'"]');if(ex)return;var p=PLACES[i],c=document.createElement("div");c.className="card ui";c.dataset.i=i;
@@ -258,8 +259,10 @@ LAYER_NAMES.forEach(function(name){
   }
 });
 function setPins(on){
+  pinsOn=on;
   var pins=world.querySelectorAll(".pin");
   for(var i=0;i<pins.length;i++){pins[i].style.display=on?"":"none";}
+  if(!on&&typeof rb!=="undefined")rb.style.display="none";
 }
 bindSwitch("pins",function(on){setPins(on);});
 
