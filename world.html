@@ -24,6 +24,15 @@ html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georg
 .wp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--route);color:#fff;font:700 11px/20px 'Alegreya',Georgia,serif;text-align:center;border:2px solid #fff;box-shadow:0 0 4px #000;transform:scale(var(--inv));pointer-events:none;box-sizing:content-box}
 .ui{position:absolute;background:var(--panel);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45)}
 #tools{left:12px;top:calc(54px + env(safe-area-inset-top,0px));display:flex;gap:6px;padding:6px}
+#layers{right:12px;top:calc(54px + env(safe-area-inset-top,0px));padding:10px 14px;font-size:14px;z-index:10}
+#layers h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0;cursor:pointer}
+.lrow span{white-space:nowrap}
+.sw{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:var(--rule);transition:background .2s;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s}
+.sw.on{background:var(--accent)}
+.sw.on::after{transform:translateX(16px)}
+.sw.disabled{opacity:.45;cursor:default}
 button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.active{background:var(--accent);color:var(--panel);border-color:var(--accent)}
@@ -55,7 +64,7 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 </style></head><body>
 <nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a class="on" href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of Mirandel" src="assets/mirandel_blank.jpg"><img class="layer" id="layer-roads" alt="" src="assets/world-roads.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('roads')"><img class="layer" id="layer-settlements" alt="" src="assets/world-settlements.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('settlements')"><img class="layer" id="layer-labels" alt="" src="assets/world-labels.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('labels')"><img class="layer" id="layer-scales" alt="" src="assets/world-scales.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('scales')"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
-<div id="tools" class="ui"><button id="bPlot">Plot route</button><button id="bIn">+</button><button id="bOut">−</button><button id="bFit">Reset view</button><span id="searchWrap" style="position:relative;display:inline-flex"><input id="q" type="text" placeholder="Search towns…" autocomplete="off" style="font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;width:170px"><div id="sugg" style="position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:none;max-height:240px;overflow:auto;z-index:20;text-align:left"></div><span id="layerToggles" style="display:inline-flex;gap:10px;margin-left:12px;align-items:center"><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="tgl-pins" checked> Pins</label><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="tgl-settlements" checked> Settlements and Landmarks</label><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="tgl-labels" checked> Labels</label><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="tgl-roads" checked> Roads</label><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="tgl-scales" checked> Scales</label></span></div>
+<div id="tools" class="ui"><button id="bPlot">Plot route</button><button id="bIn">+</button><button id="bOut">−</button><button id="bFit">Reset view</button><span id="searchWrap" style="position:relative;display:inline-flex"><input id="q" type="text" placeholder="Search towns…" autocomplete="off" style="font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;width:170px"><div id="sugg" style="position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:none;max-height:240px;overflow:auto;z-index:20;text-align:left"></div></span></div><div id="layers" class="ui"><h3>Map layers</h3><div class="lrow"><span>Pins</span><div class="sw on" id="sw-pins"></div></div><div class="lrow"><span>Settlements and Landmarks</span><div class="sw on" id="sw-settlements"></div></div><div class="lrow"><span>Labels</span><div class="sw on" id="sw-labels"></div></div><div class="lrow"><span>Roads</span><div class="sw on" id="sw-roads"></div></div><div class="lrow"><span>Scales</span><div class="sw on" id="sw-scales"></div></div></div>
 <div id="rp" class="ui"><h3>Travel route</h3><p id="rhelp">Click the map (or a location) to add points. Esc clears the route.</p><div id="rres"></div><div class="row"><button id="bUndo">Undo point</button><button id="bClear">Clear (Esc)</button></div><div class="row" style="margin-top:8px"><label for="mw" style="font-size:13px">Map width ≈</label><input id="mw" type="number" min="1" step="50"><span style="font-size:13px">miles</span></div></div>
 <div id="cards"></div>
 <div id="hint">Drag to pan · scroll or pinch to zoom · click a ring for details · some areas open a closer map</div>
@@ -211,39 +220,49 @@ function goPlace(name){
   document.addEventListener("click",function(e){if(!e.target.closest("#searchWrap"))sugg.style.display="none";});
 })();
 
-// Map layers: transparent overlays toggled from the tools bar.
-// Files live in assets/ (world-roads.png, world-settlements.png, world-labels.png, world-scales.png).
-// A layer whose file is missing is hidden and its toggle disabled.
+// Map layers: Material-style switches in the side panel.
+// A switch is on when it has class "on". A missing layer file disables its switch.
 var LAYER_NAMES=["settlements","labels","roads","scales"];
 function layerMissing(name){
   var img=document.getElementById("layer-"+name);
   if(img)img.style.display="none";
-  var tgl=document.getElementById("tgl-"+name);
-  if(tgl){tgl.checked=false;tgl.disabled=true;tgl.parentElement.style.opacity=".45";tgl.parentElement.style.cursor="default";}
+  var sw=document.getElementById("sw-"+name);
+  if(sw){sw.classList.remove("on");sw.classList.add("disabled");}
+  var row=sw?sw.closest(".lrow"):null;
+  if(row){row.style.opacity=".45";row.style.cursor="default";}
 }
 function setLayer(name,on){
   var img=document.getElementById("layer-"+name);
   if(!img)return;
   if(img.complete&&img.naturalWidth>0){img.style.display=on?"":"none";}
 }
+function bindSwitch(name,apply){
+  var sw=document.getElementById("sw-"+name);
+  if(!sw)return null;
+  var row=sw.closest(".lrow");
+  function toggle(){
+    if(sw.classList.contains("disabled"))return;
+    sw.classList.toggle("on");
+    apply(sw.classList.contains("on"));
+  }
+  sw.addEventListener("click",function(e){e.stopPropagation();toggle();});
+  if(row){row.addEventListener("click",function(){toggle();});}
+  return sw;
+}
 LAYER_NAMES.forEach(function(name){
-  var tgl=document.getElementById("tgl-"+name);
-  if(!tgl)return;
-  tgl.addEventListener("change",function(){setLayer(name,tgl.checked);});
-  // Show the layer once its image loads (it starts hidden).
+  var sw=bindSwitch(name,function(on){setLayer(name,on);});
   var img=document.getElementById("layer-"+name);
-  if(img){
-    img.addEventListener("load",function(){if(tgl.checked&&!tgl.disabled)img.style.display="";});
-    if(img.complete&&img.naturalWidth>0&&tgl.checked)img.style.display="";
+  if(img&&sw){
+    img.addEventListener("load",function(){if(sw.classList.contains("on")&&!sw.classList.contains("disabled"))img.style.display="";});
+    if(img.complete&&img.naturalWidth>0&&sw.classList.contains("on"))img.style.display="";
   }
 });
-
-// Pins toggle: hide/show all location markers so players can view the bare map.
-var tglPins=document.getElementById("tgl-pins");
 function setPins(on){
   var pins=world.querySelectorAll(".pin");
   for(var i=0;i<pins.length;i++){pins[i].style.display=on?"":"none";}
 }
-if(tglPins){tglPins.addEventListener("change",function(){setPins(tglPins.checked);});}
+bindSwitch("pins",function(on){setPins(on);});
+
+
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
 </script></body></html>
