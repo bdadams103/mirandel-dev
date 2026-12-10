@@ -36,7 +36,7 @@ html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georg
 button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button.active{background:var(--accent);color:var(--panel);border-color:var(--accent)}
-#rp{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:300px;padding:10px 12px;display:none;font-size:14px}
+#rp{left:12px;top:calc(102px + env(safe-area-inset-top,0px));width:300px;padding:10px 12px;display:none;font-size:14px}
 #rp h3{margin:0 0 4px;font-size:16px;color:var(--accent)}
 #rp p{margin:4px 0;font-size:13px;opacity:.85}
 #rp table{width:100%;border-collapse:collapse;margin:6px 0}
@@ -165,8 +165,7 @@ function drawRoute(){[].forEach.call(world.querySelectorAll(".wp"),function(n){n
  if(pts.length<2){html="<p>Add at least two points to measure a route.</p>"}
  else{html="<p><b>"+(Math.round(mi*10)/10).toLocaleString()+" miles</b> over "+(pts.length-1)+" leg"+(pts.length>2?"s":"")+" (straight lines)</p><table>"+MODES.map(function(m){return"<tr><td>"+m[0]+" <span style='opacity:.6'>("+m[1]+" mph)</span></td><td>"+fmt(mi/m[1])+"</td></tr>"}).join("")+"</table><p>Assumes "+DAY_HOURS+" travel hours per day.</p>"}
  $("rres").innerHTML=html;setPlot(plot||pts.length>0)}
-function stackLayers(){var ly=$("layers"),rp=$("rp");if(!ly||!rp)return;if(rp.style.display==="block"){ly.style.bottom="calc("+(rp.offsetHeight+24)+"px + env(safe-area-inset-bottom,0px))"}else{ly.style.bottom=""}}
-function setPlot(on){plot=on;view.classList.toggle("plot",on);$("bPlot").classList.toggle("active",on);$("rp").style.display=(on||pts.length)?"block":"none";stackLayers()}
+function setPlot(on){plot=on;view.classList.toggle("plot",on);$("bPlot").classList.toggle("active",on);$("rp").style.display=(on||pts.length)?"block":"none"}
 function clearRoute(){pts=[];drawRoute();setPlot(false)}
 $("bPlot").onclick=function(){if(plot&&!pts.length)setPlot(false);else if(plot)clearRoute();else{setPlot(true);drawRoute()}};
 $("bUndo").onclick=function(){pts.pop();drawRoute()};$("bClear").onclick=clearRoute;
