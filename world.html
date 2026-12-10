@@ -191,7 +191,8 @@ function drawRoute(){[].forEach.call(world.querySelectorAll(".wp"),function(n){n
  if(pts.length<2){html="<p>Add at least two points to measure a route.</p>"}
  else{html="<p><b>"+(Math.round(mi*10)/10).toLocaleString()+" miles</b> over "+(pts.length-1)+" leg"+(pts.length>2?"s":"")+" (straight lines)</p><table>"+MODES.map(function(m){return"<tr><td>"+m[0]+" <span style='opacity:.6'>("+m[1]+" mph)</span></td><td>"+fmt(mi/m[1])+"</td></tr>"}).join("")+"</table><p>Assumes "+DAY_HOURS+" travel hours per day.</p>"}
  $("rres").innerHTML=html;setPlot(plot||pts.length>0)}
-function setPlot(on){plot=on;view.classList.toggle("plot",on);$("bPlot").classList.toggle("active",on);$("rp").style.display=(on||pts.length)?"block":"none"}
+function stackLayers(){var ly=$("layers"),rp=$("rp");if(!ly||!rp)return;if(rp.style.display==="block"){ly.style.bottom="calc("+(rp.offsetHeight+24)+"px + env(safe-area-inset-bottom,0px))"}else{ly.style.bottom=""}}
+function setPlot(on){plot=on;view.classList.toggle("plot",on);$("bPlot").classList.toggle("active",on);$("rp").style.display=(on||pts.length)?"block":"none";stackLayers()}
 function clearRoute(){pts=[];drawRoute();setPlot(false)}
 $("bPlot").onclick=function(){if(plot&&!pts.length)setPlot(false);else if(plot)clearRoute();else{setPlot(true);drawRoute()}};
 $("bUndo").onclick=function(){pts.pop();drawRoute()};$("bClear").onclick=clearRoute;
