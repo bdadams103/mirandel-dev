@@ -133,6 +133,8 @@ var PLACES=[
 var LINKS={"Amox":[["City of Amox map →","amox.html"],["Amox Markets →","markets.html?city=Amox"]],"Everlight":[["City of Everlight map →","everlight.html"]],"Plinth":[["City of Plinth map →","plinth.html"],["Plinth shops →","markets.html?city=Plinth"]]};   // place name → [[button text, page], …]; pages are relative to this file
 var REGION_URL="regional.html";   // page opened by clicking the outlined region
 var REGION={x0:970,y0:410,x1:1867,y1:1110};           // bounds of the regional map on this map (2212×1659 grid)
+var REGION2_URL="regional-freetown.html";   // page opened by clicking the Freetown region
+var REGION2={x0:1680,y0:20,x1:2100,y1:420};           // bounds of the Freetown regional map on this map (2212×1659 grid)
 // ---- Map engine ---------------------------------------------------------
 var $=function(i){return document.getElementById(i)};
 var BX=2212,BY=1659,img=$("map"),W=4096,H=3072;
@@ -158,15 +160,19 @@ function up(e){if(!ptr[e.pointerId])return;var single=Object.keys(ptr).length===
  if(single&&!moved&&plot&&e.type==="pointerup"&&!e.target.closest(".pin")){var m=toMap(e.clientX,e.clientY);if(m[0]>=0&&m[1]>=0&&m[0]<=W&&m[1]<=H)addPt(m[0],m[1])}}
 view.addEventListener("pointerup",up);view.addEventListener("pointercancel",up);
 view.addEventListener("wheel",function(e){e.preventDefault();var r=view.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0017)))},{passive:false});
-// regional map hotspot
+// regional map hotspots
 function inRegion(cx,cy){var m=toMap(cx,cy),bx=m[0]*BX/W,by=m[1]*BY/H;return bx>=REGION.x0&&bx<=REGION.x1&&by>=REGION.y0&&by<=REGION.y1}
+function inRegion2(cx,cy){var m=toMap(cx,cy),bx=m[0]*BX/W,by=m[1]*BY/H;return bx>=REGION2.x0&&bx<=REGION2.x1&&by>=REGION2.y0&&by<=REGION2.y1}
 function openRegion(){location.href=REGION_URL}   // new tab; if the browser blocks it, open in this tab instead
-var pinsOn=true; // false when the Pins switch is off; hides the region hotspot too
+function openRegion2(){location.href=REGION2_URL}
+var pinsOn=true; // false when the Pins switch is off; hides the region hotspots too
 var rb=document.createElement("div");rb.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffd36b;background:rgba(255,211,107,.08);left:"+REGION.x0*W/BX+"px;top:"+REGION.y0*H/BY+"px;width:"+(REGION.x1-REGION.x0)*W/BX+"px;height:"+(REGION.y1-REGION.y0)*H/BY+"px";
 var rl=document.createElement("span");rl.textContent="Click to open the regional map";rl.style.cssText="position:absolute;left:8px;top:8px;transform-origin:0 0;transform:scale(var(--inv));background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:13px;border:1px solid var(--rule);white-space:nowrap";rb.appendChild(rl);world.appendChild(rb);
-view.addEventListener("pointermove",function(e){if(Object.keys(ptr).length||e.pointerType!=="mouse")return;var on=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion(e.clientX,e.clientY);rb.style.display=on?"block":"none";view.style.cursor=on?"pointer":""});
-view.addEventListener("click",function(e){if(moved||plot||!pinsOn||e.target.closest(".pin"))return;if(inRegion(e.clientX,e.clientY))openRegion()});
-view.addEventListener("pointerleave",function(){rb.style.display="none";view.style.cursor=""});
+var rb2=document.createElement("div");rb2.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffd36b;background:rgba(255,211,107,.08);left:"+REGION2.x0*W/BX+"px;top:"+REGION2.y0*H/BY+"px;width:"+(REGION2.x1-REGION2.x0)*W/BX+"px;height:"+(REGION2.y1-REGION2.y0)*H/BY+"px";
+var rl2=document.createElement("span");rl2.textContent="Click to open the Freetown regional map";rl2.style.cssText="position:absolute;left:8px;top:8px;transform-origin:0 0;transform:scale(var(--inv));background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:13px;border:1px solid var(--rule);white-space:nowrap";rb2.appendChild(rl2);world.appendChild(rb2);
+view.addEventListener("pointermove",function(e){if(Object.keys(ptr).length||e.pointerType!=="mouse")return;var on=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion(e.clientX,e.clientY);var on2=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion2(e.clientX,e.clientY);rb.style.display=on?"block":"none";rb2.style.display=on2?"block":"none";view.style.cursor=(on||on2)?"pointer":""});
+view.addEventListener("click",function(e){if(moved||plot||!pinsOn||e.target.closest(".pin"))return;if(inRegion(e.clientX,e.clientY))openRegion();else if(inRegion2(e.clientX,e.clientY))openRegion2()});
+view.addEventListener("pointerleave",function(){rb.style.display="none";rb2.style.display="none";view.style.cursor=""});
 // info cards
 function showCard(i){var ex=cards.querySelector('[data-i="'+i+'"]');if(ex)return;var p=PLACES[i],c=document.createElement("div");c.className="card ui";c.dataset.i=i;
  var h=document.createElement("h2");h.textContent=p[0];var s=document.createElement("small");s.textContent=p[3];var t=document.createElement("p");t.textContent=p[4];
