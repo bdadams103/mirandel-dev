@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1b1a17;--panel:#f4ead5;--ink:#2b2216;--accent:#7a4b1e;--rule:#c9b48a;--route:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#1b1a17;--panel:#f4ead5;--ink:#2b2216;--accent:#7a4b1e;--rule:#c9b48a;--route:#c0392b;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}}
 :root[data-theme="dark"]{--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}
 html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georgia,"Times New Roman",serif;overflow:hidden;color:var(--ink)}
@@ -16,9 +16,9 @@ html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georg
 #world{position:absolute;left:0;top:0;transform-origin:0 0;--inv:1}
 #world img{display:block;user-select:none;-webkit-user-drag:none}
 #route{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #ffd36b;box-shadow:0 0 0 1.5px #2b2216,0 0 7px #000;cursor:pointer;transform:scale(var(--inv));box-sizing:border-box}
-.pin.region{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px dashed #fff;background:rgba(255,211,107,.55)}
-.pin:hover,.pin.on{background:rgba(255,211,107,.45);z-index:5}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid var(--pin);box-shadow:0 0 0 1.5px #2b2216,0 0 7px #000;cursor:pointer;transform:scale(var(--inv));box-sizing:border-box}
+.pin.region{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px dashed #fff;background:var(--pin-soft)}
+.pin:hover,.pin.on{background:var(--pin-soft);z-index:5}
 .pin::after{content:attr(data-n);position:absolute;left:50%;bottom:125%;transform:translateX(-50%);background:var(--panel);color:var(--ink);padding:2px 7px;border-radius:4px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;border:1px solid var(--rule)}
 .pin:hover::after{opacity:1}
 .wp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--route);color:#fff;font:700 11px/20px 'Alegreya',Georgia,serif;text-align:center;border:2px solid #fff;box-shadow:0 0 4px #000;transform:scale(var(--inv));pointer-events:none;box-sizing:content-box}
@@ -61,6 +61,16 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 #topbar a.on{background:var(--accent);color:var(--panel)}
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
+
+/* DEV ONLY: color-scheme preview. Remove before prod. */
+:root[data-scheme="midnight"]{--bg:#0b0e1e;--panel:#1b2040;--ink:#e8ebff;--accent:#93a7ff;--rule:#3a4170;--route:#ff7a93;--pin:#aec2ff;--pin-soft:rgba(174,194,255,.4)}
+:root[data-scheme="forest"]{--bg:#0e140d;--panel:#1f2d1d;--ink:#eaf2dd;--accent:#cfa64e;--rule:#3e553a;--route:#ff8a5c;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
+:root[data-scheme="slate"]{--bg:#121518;--panel:#232a30;--ink:#edf1f4;--accent:#84b8de;--rule:#3e4952;--route:#ff7a59;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
+:root[data-scheme="ember"]{--bg:#100b09;--panel:#261b15;--ink:#f7ead9;--accent:#ff9040;--rule:#4d3629;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
+:root[data-scheme="ocean"]{--bg:#07141a;--panel:#0f2c38;--ink:#e0f4f1;--accent:#dca844;--rule:#245263;--route:#ff7a6b;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
+#schemePicker{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw;padding:8px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.45);font-size:13px}
+#schemePicker button{padding:4px 10px}
+#schemePicker button.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
 </style></head><body>
 <nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a class="on" href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of Mirandel" src="assets/mirandel_blank.jpg"><img class="layer" id="layer-roads" alt="" src="assets/world-roads.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('roads')"><img class="layer" id="layer-settlements" alt="" src="assets/world-settlements.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('settlements')"><img class="layer" id="layer-labels" alt="" src="assets/world-labels.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('labels')"><img class="layer" id="layer-scales" alt="" src="assets/world-scales.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('scales')"><img class="layer" id="layer-frame" alt="" src="assets/frame.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none" onerror="this.style.display='none'"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
@@ -274,4 +284,24 @@ bindSwitch("pins",function(on){setPins(on);});
 
 
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
-</script></body></html>
+</script>
+<!-- DEV ONLY: color-scheme preview picker. Remove before prod. -->
+<div id="schemePicker"><span>Scheme:</span><button data-s="">Parchment (current)</button><button data-s="midnight">Midnight</button><button data-s="forest">Forest</button><button data-s="slate">Slate</button><button data-s="ember">Ember</button><button data-s="ocean">Ocean</button></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function apply(name){
+    if(name){root.setAttribute("data-scheme",name);}else{root.removeAttribute("data-scheme");}
+    var btns=document.querySelectorAll("#schemePicker button");
+    for(var i=0;i<btns.length;i++){btns[i].classList.toggle("on",btns[i].getAttribute("data-s")===(name||""));}
+    try{localStorage.setItem("mirandelScheme",name||"");}catch(e){}
+  }
+  var start="";
+  try{start=new URLSearchParams(location.search).get("scheme")||localStorage.getItem("mirandelScheme")||"";}catch(e){}
+  apply(start);
+  document.getElementById("schemePicker").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(b)apply(b.getAttribute("data-s"));
+  });
+})();
+</script>
+</body></html>
