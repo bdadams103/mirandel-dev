@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1b1a17;--panel:#f4ead5;--ink:#2b2216;--accent:#7a4b1e;--rule:#c9b48a;--route:#c0392b;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}}
-:root[data-theme="dark"]{--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}
+:root{--bg:#100d0b;--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}}
+:root[data-theme="dark"]{--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}
 html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georgia,"Times New Roman",serif;overflow:hidden;color:var(--ink)}
 /* EDIT: map backdrop, trial: forest photo behind the map. Remove the url() to go back to plain dark. */
 #view{position:absolute;top:calc(42px + env(safe-area-inset-top,0px));right:0;bottom:0;left:0;touch-action:none;cursor:grab;overflow:hidden;background:linear-gradient(rgba(20,18,14,.5),rgba(20,18,14,.6)),#1b1a17 url(assets/bg-forest.jpg) center/cover}
@@ -50,7 +50,7 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 .card small{display:block;margin:0 0 6px;font-style:italic;opacity:.7}
 .card p{margin:0;font-size:14.5px;line-height:1.5}
 .card .x{position:absolute;right:8px;top:8px;padding:0 8px;font-size:18px;line-height:24px}
-#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:12px;color:#d8cba8;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:10px;pointer-events:none;white-space:nowrap}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:12px;color:#b3a28c;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:10px;pointer-events:none;white-space:nowrap}
 @media(max-width:640px){#cards{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:45%}#rp{left:8px;right:8px;width:auto;bottom:auto;top:calc(102px + env(safe-area-inset-top,0px))}#hint{display:none}}
 .citylink{display:inline-block;margin:10px 6px 0 0;padding:5px 12px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);text-decoration:none;font-size:14px}
 .citylink:hover{background:var(--accent);color:var(--panel)}
@@ -62,18 +62,6 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 
-/* DEV ONLY: main+accent scheme preview. Remove before prod. */
-:root[data-scheme="hunter-brass"]{--bg:#0a0f0c;--panel:#14201a;--ink:#eef2e6;--accent:#c9a86a;--rule:#2a3d31;--route:#e8734a;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-scheme="hunter-gold"]{--bg:#0a0f0c;--panel:#14201a;--ink:#eef2e6;--accent:#e3b341;--rule:#2a3d31;--route:#e8734a;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-scheme="pine-copper"]{--bg:#0a1412;--panel:#16302a;--ink:#e3f0e8;--accent:#d98a5a;--rule:#2c4f45;--route:#ff8a6b;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
-:root[data-scheme="emerald-gold"]{--bg:#06150f;--panel:#0e3b2a;--ink:#eafff2;--accent:#f2c14e;--rule:#1f6b4c;--route:#ff7a6b;--pin:#ffe08a;--pin-soft:rgba(255,224,138,.45)}
-:root[data-scheme="forest-amber"]{--bg:#0e140d;--panel:#1f2d1d;--ink:#eaf2dd;--accent:#ff9040;--rule:#3e553a;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
-:root[data-scheme="olive-bronze"]{--bg:#14150c;--panel:#2b2e1a;--ink:#f0ecd8;--accent:#c98a3d;--rule:#4d522e;--route:#e86a4a;--pin:#ffcf6b;--pin-soft:rgba(255,207,107,.45)}
-:root[data-scheme="midnight-silver"]{--bg:#0b0e1e;--panel:#1b2040;--ink:#e8ebff;--accent:#c7d2d9;--rule:#3a4170;--route:#ff7a93;--pin:#e8f0f2;--pin-soft:rgba(232,240,242,.4)}
-:root[data-scheme="charcoal-ember"]{--bg:#100d0b;--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
-#schemePicker{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw;padding:8px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.45);font-size:13px}
-#schemePicker button{padding:4px 10px}
-#schemePicker button.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
 </style></head><body>
 <nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a class="on" href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of Mirandel" src="assets/mirandel_blank.jpg"><img class="layer" id="layer-roads" alt="" src="assets/world-roads.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('roads')"><img class="layer" id="layer-settlements" alt="" src="assets/world-settlements.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('settlements')"><img class="layer" id="layer-labels" alt="" src="assets/world-labels.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('labels')"><img class="layer" id="layer-scales" alt="" src="assets/world-scales.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('scales')"><img class="layer" id="layer-frame" alt="" src="assets/frame.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none" onerror="this.style.display='none'"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
@@ -179,9 +167,9 @@ function inRegion2(cx,cy){var m=toMap(cx,cy),bx=m[0]*BX/W,by=m[1]*BY/H;return bx
 function openRegion(){location.href=REGION_URL}   // new tab; if the browser blocks it, open in this tab instead
 function openRegion2(){location.href=REGION2_URL}
 var pinsOn=true; // false when the Pins switch is off; hides the region hotspots too
-var rb=document.createElement("div");rb.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffd36b;background:rgba(255,211,107,.08);left:"+REGION.x0*W/BX+"px;top:"+REGION.y0*H/BY+"px;width:"+(REGION.x1-REGION.x0)*W/BX+"px;height:"+(REGION.y1-REGION.y0)*H/BY+"px";
+var rb=document.createElement("div");rb.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffb35c;background:rgba(255,179,92,.08);left:"+REGION.x0*W/BX+"px;top:"+REGION.y0*H/BY+"px;width:"+(REGION.x1-REGION.x0)*W/BX+"px;height:"+(REGION.y1-REGION.y0)*H/BY+"px";
 var rl=document.createElement("span");rl.textContent="Click to open the regional map";rl.style.cssText="position:absolute;left:8px;top:8px;transform-origin:0 0;transform:scale(var(--inv));background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:13px;border:1px solid var(--rule);white-space:nowrap";rb.appendChild(rl);world.appendChild(rb);
-var rb2=document.createElement("div");rb2.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffd36b;background:rgba(255,211,107,.08);left:"+REGION2.x0*W/BX+"px;top:"+REGION2.y0*H/BY+"px;width:"+(REGION2.x1-REGION2.x0)*W/BX+"px;height:"+(REGION2.y1-REGION2.y0)*H/BY+"px";
+var rb2=document.createElement("div");rb2.style.cssText="position:absolute;display:none;pointer-events:none;box-sizing:border-box;border:calc(2px*var(--inv)) dashed #ffb35c;background:rgba(255,179,92,.08);left:"+REGION2.x0*W/BX+"px;top:"+REGION2.y0*H/BY+"px;width:"+(REGION2.x1-REGION2.x0)*W/BX+"px;height:"+(REGION2.y1-REGION2.y0)*H/BY+"px";
 var rl2=document.createElement("span");rl2.textContent="Click to open the Freetown regional map";rl2.style.cssText="position:absolute;left:8px;top:8px;transform-origin:0 0;transform:scale(var(--inv));background:var(--panel);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:13px;border:1px solid var(--rule);white-space:nowrap";rb2.appendChild(rl2);world.appendChild(rb2);
 view.addEventListener("pointermove",function(e){if(Object.keys(ptr).length||e.pointerType!=="mouse")return;var on=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion(e.clientX,e.clientY);var on2=!plot&&pinsOn&&!e.target.closest(".pin")&&inRegion2(e.clientX,e.clientY);rb.style.display=on?"block":"none";rb2.style.display=on2?"block":"none";view.style.cursor=(on||on2)?"pointer":""});
 view.addEventListener("click",function(e){if(moved||plot||!pinsOn||e.target.closest(".pin"))return;if(inRegion(e.clientX,e.clientY))openRegion();else if(inRegion2(e.clientX,e.clientY))openRegion2()});
@@ -287,24 +275,5 @@ bindSwitch("pins",function(on){setPins(on);});
 
 
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
-</script>
-<!-- DEV ONLY: main+accent scheme preview picker. Remove before prod. -->
-<div id="schemePicker"><span>Scheme:</span><button data-s="hunter-brass">Hunter + Brass</button><button data-s="hunter-gold">Hunter + Gold</button><button data-s="pine-copper">Pine + Copper</button><button data-s="emerald-gold">Emerald + Gold</button><button data-s="forest-amber">Forest + Amber</button><button data-s="olive-bronze">Olive + Bronze</button><button data-s="midnight-silver">Midnight + Silver</button><button data-s="charcoal-ember">Charcoal + Ember</button></div>
-<script>
-(function(){
-  var root=document.documentElement;
-  function apply(name){
-    if(name){root.setAttribute("data-scheme",name);}else{root.removeAttribute("data-scheme");}
-    var btns=document.querySelectorAll("#schemePicker button");
-    for(var i=0;i<btns.length;i++){btns[i].classList.toggle("on",btns[i].getAttribute("data-s")===(name||""));}
-    try{localStorage.setItem("mirandelScheme",name||"");}catch(e){}
-  }
-  var start="hunter-brass";
-  try{start=new URLSearchParams(location.search).get("scheme")||localStorage.getItem("mirandelScheme")||"hunter-brass";}catch(e){}
-  apply(start);
-  document.getElementById("schemePicker").addEventListener("click",function(e){
-    var b=e.target.closest("button");if(b)apply(b.getAttribute("data-s"));
-  });
-})();
 </script>
 </body></html>

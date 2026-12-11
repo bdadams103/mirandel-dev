@@ -3,9 +3,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* Same palette as the map pages: dark green-brown, parchment panels, Alegreya. */
-:root{--bg:#1b1a17;--panel:#f4ead5;--ink:#2b2216;--accent:#7a4b1e;--rule:#c9b48a;--route:#c0392b;box-sizing:border-box}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}}
-:root[data-theme="dark"]{--panel:#2a251c;--ink:#efe4cc;--accent:#e0b06a;--rule:#4a4130;--route:#ff6b57}
+:root{--bg:#100d0b;--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}}
+:root[data-theme="dark"]{--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:#1b1a17 url(assets/bg-forest.jpg) center/cover fixed;color:var(--ink);font:15px/1.55 'Alegreya',Georgia,"Times New Roman",serif}
@@ -18,11 +18,11 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(2
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:28px 16px 40px}
-.hero{text-align:center;color:#f4ead5;text-shadow:0 1px 8px rgba(0,0,0,.7);margin:18px 0 22px}
+.hero{text-align:center;color:#f5ead9;text-shadow:0 1px 8px rgba(0,0,0,.7);margin:18px 0 22px}
 .hero h1{font-size:52px;margin:0;letter-spacing:2px}
 .hero .sub{font-size:18px;font-style:italic;opacity:.9;margin:6px 0 0}
 .hero .where{font-size:16px;margin:14px 0 0}
-.hero .where b{color:#ffd36b}
+.hero .where b{color:#ffb35c}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45);padding:16px 18px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:19px;color:var(--accent)}
 .card p{margin:0 0 8px}
@@ -40,8 +40,8 @@ li{margin-bottom:6px}
 li:last-child{margin-bottom:0}
 li b{color:var(--accent)}
 a{color:var(--accent)}
-footer{position:relative;z-index:1;text-align:center;color:#d8cba8;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.7);padding-bottom:24px}
-footer a{color:#d8cba8;opacity:.7;text-decoration:none}
+footer{position:relative;z-index:1;text-align:center;color:#b3a28c;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.7);padding-bottom:24px}
+footer a{color:#b3a28c;opacity:.7;text-decoration:none}
 footer a:hover{text-decoration:underline;opacity:1}
 </style></head><body>
 <nav id="topbar"><a class="brand on" href="index.html">Mirandel</a><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav>
