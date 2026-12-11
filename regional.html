@@ -16,8 +16,8 @@ html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georg
 #world{position:absolute;left:0;top:0;transform-origin:0 0;--inv:1}
 #world img{display:block;user-select:none;-webkit-user-drag:none}
 #route{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #ffd36b;box-shadow:0 0 0 1.5px #2b2216,0 0 7px #000;cursor:pointer;transform:scale(var(--inv));box-sizing:border-box}
-.pin.region{width:18px;height:18px;margin:-9px 0 0 -9px;border:2px dashed #fff;background:rgba(255,211,107,.55)}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #ffd36b;box-shadow:0 0 0 1.5px #2b2216,0 0 7px #000;cursor:pointer;transform:scale(var(--inv));box-sizing:border-box}
+.pin.region{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px dashed #fff;background:rgba(255,211,107,.55)}
 .pin:hover,.pin.on{background:rgba(255,211,107,.45);z-index:5}
 .pin::after{content:attr(data-n);position:absolute;left:50%;bottom:125%;transform:translateX(-50%);background:var(--panel);color:var(--ink);padding:2px 7px;border-radius:4px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;border:1px solid var(--rule)}
 .pin:hover::after{opacity:1}
