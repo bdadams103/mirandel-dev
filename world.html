@@ -62,20 +62,15 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 
-/* DEV ONLY: color-scheme preview. Remove before prod. */
-:root[data-scheme="forest"]{--bg:#0e140d;--panel:#1f2d1d;--ink:#eaf2dd;--accent:#cfa64e;--rule:#3e553a;--route:#ff8a5c;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-scheme="pine"]{--bg:#0a1412;--panel:#16302a;--ink:#e3f0e8;--accent:#d4af5f;--rule:#2c4f45;--route:#ff8a6b;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-scheme="emerald"]{--bg:#06150f;--panel:#0e3b2a;--ink:#eafff2;--accent:#f2c14e;--rule:#1f6b4c;--route:#ff7a6b;--pin:#ffe08a;--pin-soft:rgba(255,224,138,.45)}
-:root[data-scheme="hunter"]{--bg:#0a0f0c;--panel:#14201a;--ink:#eef2e6;--accent:#c9a86a;--rule:#2a3d31;--route:#e8734a;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-scheme="olive"]{--bg:#14150c;--panel:#2b2e1a;--ink:#f0ecd8;--accent:#c98a3d;--rule:#4d522e;--route:#e86a4a;--pin:#ffcf6b;--pin-soft:rgba(255,207,107,.45)}
-:root[data-scheme="moss"]{--bg:#161a14;--panel:#33402f;--ink:#f2f4e6;--accent:#e0b15e;--rule:#55654c;--route:#ff8a5c;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-
-:root[data-accent="gold"]{--accent:#e3b341;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
-:root[data-accent="copper"]{--accent:#d98a5a;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
-:root[data-accent="silver"]{--accent:#c7d2d9;--pin:#e8f0f2;--pin-soft:rgba(232,240,242,.4)}
-:root[data-accent="amber"]{--accent:#ff9040;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
-:root[data-accent="wine"]{--accent:#c95f6e;--pin:#ff9a8a;--pin-soft:rgba(255,154,138,.45)}
-:root[data-accent="sage"]{--accent:#a8c69a;--pin:#d6ecc0;--pin-soft:rgba(214,236,192,.45)}
+/* DEV ONLY: main+accent scheme preview. Remove before prod. */
+:root[data-scheme="hunter-brass"]{--bg:#0a0f0c;--panel:#14201a;--ink:#eef2e6;--accent:#c9a86a;--rule:#2a3d31;--route:#e8734a;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
+:root[data-scheme="hunter-gold"]{--bg:#0a0f0c;--panel:#14201a;--ink:#eef2e6;--accent:#e3b341;--rule:#2a3d31;--route:#e8734a;--pin:#ffd36b;--pin-soft:rgba(255,211,107,.45)}
+:root[data-scheme="pine-copper"]{--bg:#0a1412;--panel:#16302a;--ink:#e3f0e8;--accent:#d98a5a;--rule:#2c4f45;--route:#ff8a6b;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
+:root[data-scheme="emerald-gold"]{--bg:#06150f;--panel:#0e3b2a;--ink:#eafff2;--accent:#f2c14e;--rule:#1f6b4c;--route:#ff7a6b;--pin:#ffe08a;--pin-soft:rgba(255,224,138,.45)}
+:root[data-scheme="forest-amber"]{--bg:#0e140d;--panel:#1f2d1d;--ink:#eaf2dd;--accent:#ff9040;--rule:#3e553a;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
+:root[data-scheme="olive-bronze"]{--bg:#14150c;--panel:#2b2e1a;--ink:#f0ecd8;--accent:#c98a3d;--rule:#4d522e;--route:#e86a4a;--pin:#ffcf6b;--pin-soft:rgba(255,207,107,.45)}
+:root[data-scheme="midnight-silver"]{--bg:#0b0e1e;--panel:#1b2040;--ink:#e8ebff;--accent:#c7d2d9;--rule:#3a4170;--route:#ff7a93;--pin:#e8f0f2;--pin-soft:rgba(232,240,242,.4)}
+:root[data-scheme="charcoal-ember"]{--bg:#100d0b;--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166;--pin:#ffb35c;--pin-soft:rgba(255,179,92,.45)}
 #schemePicker{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:96vw;padding:8px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 3px 14px rgba(0,0,0,.45);font-size:13px}
 #schemePicker button{padding:4px 10px}
 #schemePicker button.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
@@ -293,23 +288,22 @@ bindSwitch("pins",function(on){setPins(on);});
 
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
 </script>
-<!-- DEV ONLY: Hunter locked; accent preview picker. Remove before prod. -->
-<div id="schemePicker"><span>Accent:</span><button data-a="">Brass (current)</button><button data-a="gold">Gold</button><button data-a="copper">Copper</button><button data-a="silver">Silver</button><button data-a="amber">Amber</button><button data-a="wine">Wine</button><button data-a="sage">Sage</button></div>
+<!-- DEV ONLY: main+accent scheme preview picker. Remove before prod. -->
+<div id="schemePicker"><span>Scheme:</span><button data-s="hunter-brass">Hunter + Brass</button><button data-s="hunter-gold">Hunter + Gold</button><button data-s="pine-copper">Pine + Copper</button><button data-s="emerald-gold">Emerald + Gold</button><button data-s="forest-amber">Forest + Amber</button><button data-s="olive-bronze">Olive + Bronze</button><button data-s="midnight-silver">Midnight + Silver</button><button data-s="charcoal-ember">Charcoal + Ember</button></div>
 <script>
 (function(){
   var root=document.documentElement;
-  root.setAttribute("data-scheme","hunter");
   function apply(name){
-    if(name){root.setAttribute("data-accent",name);}else{root.removeAttribute("data-accent");}
+    if(name){root.setAttribute("data-scheme",name);}else{root.removeAttribute("data-scheme");}
     var btns=document.querySelectorAll("#schemePicker button");
-    for(var i=0;i<btns.length;i++){btns[i].classList.toggle("on",btns[i].getAttribute("data-a")===(name||""));}
-    try{localStorage.setItem("mirandelAccent",name||"");}catch(e){}
+    for(var i=0;i<btns.length;i++){btns[i].classList.toggle("on",btns[i].getAttribute("data-s")===(name||""));}
+    try{localStorage.setItem("mirandelScheme",name||"");}catch(e){}
   }
-  var start="";
-  try{start=new URLSearchParams(location.search).get("accent")||localStorage.getItem("mirandelAccent")||"";}catch(e){}
+  var start="hunter-brass";
+  try{start=new URLSearchParams(location.search).get("scheme")||localStorage.getItem("mirandelScheme")||"hunter-brass";}catch(e){}
   apply(start);
   document.getElementById("schemePicker").addEventListener("click",function(e){
-    var b=e.target.closest("button");if(b)apply(b.getAttribute("data-a"));
+    var b=e.target.closest("button");if(b)apply(b.getAttribute("data-s"));
   });
 })();
 </script>
