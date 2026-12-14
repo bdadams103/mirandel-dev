@@ -49,7 +49,21 @@ const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Chee
 ['Sentinel Shield (uncommon)',40000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',133333,3,'DMG'],['Adamantine Armor (uncommon)',133333,3,'DMG'],['Slippers of Spider Climbing (uncommon)',40000,3,'DMG'],['Stone of Good Luck (uncommon)',40000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',166667,3,'DMG'],
 ['Sun Blade (rare)',222222,4,'DMG'],['Ring of Free Action (rare)',222222,4,'DMG'],['Broom of Flying (uncommon)',40000,3,'DMG'],['Mizzium Apparatus (uncommon)',83333,3,'GGR'],['Gloves of Thievery (uncommon)',83333,3,'DMG'],['Ring of Spell Storing (rare)',222222,4,'DMG']]),
 ...mkI('potion',[
-['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG']])];
+['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG'],
+['Elixir of Health (rare)',50000,4,'DMG'],['Potion of Invulnerability (rare)',100000,4,'DMG']]),
+...mkI('magic',[
+['Shield +1 (rare)',222222,4,'DMG'],['Javelin of Lightning (uncommon)',40000,3,'DMG'],
+['Boots of Speed (rare)',222222,4,'DMG'],['Mantle of Spell Resistance (rare)',222222,4,'DMG'],
+['Gloves of Missile Snaring (uncommon)',40000,3,'DMG'],['Ring of Evasion (rare)',222222,4,'DMG'],
+['Spell-Refueling Ring (rare)',222222,4,'TCE'],['Periapt of Proof against Poison (rare)',222222,4,'DMG'],
+['Gem of Seeing (rare)',222222,4,'DMG'],['Periapt of Wound Closure (uncommon)',40000,3,'DMG'],
+['Ring of Mind Shielding (uncommon)',40000,3,'DMG'],['Necklace of Adaptation (uncommon)',40000,3,'DMG'],
+['All-Purpose Tool +1 (uncommon)',83333,3,'TCE'],['Moon Sickle +1 (uncommon)',83333,3,'TCE'],
+['Wand of Web (uncommon)',40000,3,'DMG'],['Cube of Force (rare)',222222,4,'DMG'],
+['Portable Hole (rare)',222222,4,'DMG'],['Figurine of Wondrous Power, Bronze Griffon (rare)',222222,4,'DMG'],
+['Folding Boat (rare)',222222,4,'DMG'],['Rope of Entanglement (rare)',222222,4,'DMG'],
+['Keoghtom\'s Ointment (uncommon)',40000,3,'DMG'],['Dust of Disappearance (uncommon)',40000,3,'DMG'],
+['Medallion of Thoughts (uncommon)',40000,3,'DMG'],['Helm of Comprehending Languages (uncommon)',40000,3,'DMG']])];
 // ---- EDIT HERE: cities and shops -----------------------------------
 // To add a city: copy the Amox block below, change the name, and fill in
 // its shops. The Towns entry is the default-goods list every town shares;
@@ -74,15 +88,15 @@ const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Chee
 //       wherever its name matches a shop's filter, like any other item.
 //   inf: percent — inflation applied to everything.
 const CITIES=[
-{name:'Amox',maxRarity:4,flags:'pb',shops:[['Torin & Sons Shipwrights','Shipyards','Dwarven yard building hulls and boats',['gear'],'boat|ship',''],
-['Sprocket & Zook Runepowder Works','Shipyards','Gnome airship engines and lamps',['gear'],'lantern|oil|tinder|torch|lock','wand of pyro|orb of|driftglobe|immovable'],
-["Pip's Rope and Rigging",'Shipyards','Chandlery: rope, sail, tar, charts',['gear'],'rope|grapp|tent|backpack|bedroll|waterskin|torch|climber|lantern|oil|paper','rope of climbing'],
+{name:'Amox',maxRarity:4,flags:'pb',shops:[['Torin & Sons Shipwrights','Shipyards','Dwarven yard building hulls and boats',['gear'],'boat|ship','cap of water|folding boat'],
+['Sprocket & Zook Runepowder Works','Shipyards','Gnome airship engines and lamps',['gear'],'lantern|oil|tinder|torch|lock','wand of pyro|wand of web|orb of|driftglobe|immovable|cube of force|lantern of revealing'],
+["Pip's Rope and Rigging",'Shipyards','Chandlery: rope, sail, tar, charts',['gear'],'rope|grapp|tent|backpack|bedroll|waterskin|torch|climber|lantern|oil|paper','rope of climbing|rope of entanglement|boots of striding|slippers'],
 ['The Salted Anchor','Shipyards',"Shipwrights' tavern",['food','lodging'],'ale|meal|wine|poor|modest|stabl',''],
-['Silverthal Apothecary',"Merchant's Quarter",'Elven herbs, tinctures, draughts',['potion','gear'],'potion|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|secrets|brooch'],
-["Adler's Fine Cloth","Merchant's Quarter",'Tailors to half the Hill',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak'],
-['Geargrind Curios',"Merchant's Quarter",'Gnome clockwork and curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of pyro'],
-['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon|^armor|flame|vorpal'],
-['Moonbrook Maps and Books',"Merchant's Quarter",'Charts, travel accounts, plays',['gear'],'spellbook|ink|paper|book','scroll|enduring|secrets'],
+['Silverthal Apothecary',"Merchant's Quarter",'Elven herbs, tinctures, draughts',['potion','gear'],'potion|elixir|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|secrets|brooch|keoghtom|dust of disappearance|moon sickle|periapt of wound'],
+["Adler's Fine Cloth","Merchant's Quarter",'Tailors to half the Hill',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak|boots of speed|mantle|gloves of'],
+['Geargrind Curios',"Merchant's Quarter",'Gnome clockwork and curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of pyro|wand of magic|mizzium|portable hole|figurine|broom|all-purpose'],
+['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon|^armor|flame|vorpal|sun blade|sentinel|mithral|adamantine|gauntlets|shield \\+1|javelin'],
+['Moonbrook Maps and Books',"Merchant's Quarter",'Charts, travel accounts, plays',['gear'],'spellbook|ink|paper|book','scroll|enduring|secrets|medallion|helm of comprehending'],
 ['The Gilded Ledger',"Merchant's Quarter",'Upscale inn for traders',['food','lodging'],'meal|wine|modest|comfort|wealthy|aristo|stabl',''],
 ['The Mermaids Tail','Warehouse District','Dock tavern; Tamsin sells gossip',['food','lodging'],'ale|meal|wine|poor|modest|stabl',''],
 ['The Dockside Market','Warehouse District','Open-air stalls on the north quay',['food','gear'],'ration|bread|cheese|meat|ale|wine|meal|rope|torch|waterskin|bedroll|backpack|clothes, common',''],
@@ -95,8 +109,8 @@ const CITIES=[
 ["The Wanderer's Rest",'Foreign Quarter','Cheap caravan inn',['food','lodging'],'meal|ale|ration|poor|modest|stabl',''],
 ['The Three Compasses','Foreign Quarter',"Merchants' and captains' inn",['food','lodging'],'meal|ale|wine|modest|comfort|stabl',''],
 ['The Golden Stag','Foreign Quarter','Expensive inn for envoys',['food','lodging'],'wine|meal|comfort|wealthy|aristo|stabl',''],
-['Sterling & Vale Imports','Foreign Quarter','Silks, spices, glassware',['gear'],'silk|spyglass|perfume|clothes, fine|ink|gem','cloak|boots of elven|brooch|bag of'],
-['Winters & Vale Jewelers',"Patriar's Hill",'Jewelers to the Hill',['gear'],'gem|holy symbol|component','ring of|amulet|brooch|pearl|bracers'],
+['Sterling & Vale Imports','Foreign Quarter','Silks, spices, glassware',['gear'],'silk|spyglass|perfume|clothes, fine|ink|gem','cloak|boots of elven|boots of striding|slippers|cap of water|stone of|brooch|bag of'],
+['Winters & Vale Jewelers',"Patriar's Hill",'Jewelers to the Hill',['gear'],'gem|holy symbol|component','ring of|spell-refueling|amulet|brooch|pearl|bracers|stone of|periapt|gem of seeing|necklace of adaptation'],
 ['The Velvet Gavel',"Patriar's Hill",'Private members club',['food','lodging'],'wine|meal|wealthy|aristo','']]},
 // Towns: the default-goods list every town shares. No price tweaks
 // (flags:''), and nothing rarer than uncommon sells at base price.
