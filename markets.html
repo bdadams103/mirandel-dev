@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:3px 6px;border-bottom:1p
 #topbar .brand{font-weight:700;color:var(--ac);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 </style></head><body>
-<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button> <button data-t=f>Find an item</button></nav>
+<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button> <button data-t=f>Find an item</button></nav><button id=magicOnly aria-pressed=false>Hide non-magic items</button>
 <details><summary>Save / load</summary><textarea id=io rows=4 cols=36 placeholder="DM prices auto-save in this browser. Export to copy them; paste saved data and press Import."></textarea><br><button id=bx>Export</button> <button id=bi>Import</button></details></header>
 <main id=main></main>
 <script>
@@ -143,11 +143,12 @@ const CITIES=[
 const K2='amoxPlayerMarket1'; // kept so existing saved DM prices still load
 let CITY=CITIES[0]; // the city whose shops and prices are showing
 const DIST=()=>[...new Set(CITY.shops.map(s=>s[1]))]; // districts in this city
-let S={city:0,tab:'s',shop:0,dist:'all',cat:'all',q:'',dm:{ev:[],brew:{},mk:{},cu:[],inf:0}};
+let S={city:0,tab:'s',shop:0,dist:'all',cat:'all',q:'',magicOnly:false,dm:{ev:[],brew:{},mk:{},cu:[],inf:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K2)||'{}'))}catch(e){}
 if(!CITIES[S.city])S.city=0;CITY=CITIES[S.city];if(S.shop>=CITY.shops.length)S.shop=0;
 if(S.tab!='s'&&S.tab!='f')S.tab='s'; // older saves may point at the removed ledger tab
-const save=()=>{try{localStorage.setItem(K2,JSON.stringify({city:S.city,tab:S.tab,shop:S.shop,dist:S.dist,dm:S.dm}))}catch(e){}};
+S.magicOnly=!!S.magicOnly;
+const save=()=>{try{localStorage.setItem(K2,JSON.stringify({city:S.city,tab:S.tab,shop:S.shop,dist:S.dist,magicOnly:S.magicOnly,dm:S.dm}))}catch(e){}};
 try{const qp=new URLSearchParams(location.search).get('city');if(qp){const ci=CITIES.findIndex(c=>c.name.toLowerCase()===qp.toLowerCase());if(ci>=0&&ci!==S.city){S.city=ci;S.shop=0;S.dist='all';S.cat='all';S.q='';CITY=CITIES[ci];save();}}}catch(e){}
 if(S.buy!==undefined||S.pl!==undefined){delete S.buy;delete S.pl;save();} // drop purchases from older saves
 const ITEMS=()=>B.concat(S.dm.cu||[]),rx=r=>new RegExp(r,'i');
@@ -161,28 +162,32 @@ const mg=sh[5]?I.filter(i=>i[1]=='magic'&&rx(sh[5]).test(i[0])).map(i=>({n:i[0],
 const br=((S.dm.brew||{})[sh[0]]||[]).map(b=>({n:b.n,c:'special',p:b.p,note:b.d,brew:1}));
 return gd.concat(mg,br)}
 const ALL=()=>CITY.shops.flatMap((s,si)=>stock(si).map(it=>({...it,si})));
+const isMagic=it=>it.c=='magic'||(it.c=='potion'&&/^(Potion|Elixir) /i.test(it.n));
+const visible=rows=>S.magicOnly?rows.filter(isMagic):rows;
 function row(it,showShop){
 return `<tr><td>${esc(it.n)}${it.mg?` <span class=muted>(${it.src})</span>`:''}${it.brew?' <span class=tag>special</span>':''}${it.note?`<br><span class=muted>${esc(it.note)}</span>`:''}${showShop?`<br><a href=# data-a=open data-v=${it.si} class=muted>${esc(CITY.shops[it.si][0])}, ${esc(CITY.shops[it.si][1])}</a>`:''}
 <td class=n><b>${it.p}</b> gp</tr>`}
 const table=(rows,shop)=>rows.length?`<table><tr><th>Item<th class=n>Price</tr>${rows.map(r=>row(r,shop)).join('')}</table>`:'<p class=muted>Nothing matches.</p>';
 const catBar=(cats)=>`<div class=bar>${['all',...cats].map(c=>`<button data-a=cat data-v=${c} class="${S.cat==c?'on':''}">${c}</button>`).join(' ')}</div>`;
-function rShops(){const list=CITY.shops.map((s,i)=>[s,i]).filter(x=>S.dist=='all'||x[0][1]==S.dist);
-const sh=CITY.shops[S.shop],st=stock(S.shop),cats=[...new Set(st.map(i=>i.c))],q=S.q.toLowerCase(),rows=st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop}));
+function rShops(){const stocks=CITY.shops.map((s,i)=>visible(stock(i)));let list=CITY.shops.map((s,i)=>[s,i]).filter(x=>(S.dist=='all'||x[0][1]==S.dist)&&(!S.magicOnly||stocks[x[1]].length));
+if(list.length&&!list.some(x=>x[1]==S.shop))S.shop=list[0][1];
+const sh=CITY.shops[S.shop],st=stocks[S.shop],cats=[...new Set(st.map(i=>i.c))],q=S.q.toLowerCase(),rows=st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop}));
 $('main').innerHTML=`<section id=dir><div class=card><b>City</b><div class=bar>${CITIES.map((c,i)=>`<button data-a=city data-v=${i} class="${S.city==i?'on':''}">${esc(c.name)}</button>`).join(' ')}</div></div>
 <div class=card><b>District</b><div class=bar>${['all',...DIST()].map(d=>`<button data-a=dist data-v="${esc(d)}" class="${S.dist==d?'on':''}">${d=='all'?'All':esc(d)}</button>`).join(' ')}</div></div>
 ${list.map(([s,i])=>`<div class="card shop ${i==S.shop?'sel':''}" data-a=open data-v=${i}><b>${esc(s[0])}</b><br><span class=muted>${esc(s[1])}. ${esc(s[2])}</span><br>${s[3].map(c=>`<span class=tag>${c}</span>`).join(' ')}${s[5]?' <span class=tag>magic</span>':''}</div>`).join('')}</section>
 <section id=pane><div class=card><h2>${esc(sh[0])}</h2><span class=muted>${esc(sh[1])}, ${esc(CITY.name)}. ${esc(sh[2])}</span>
 ${catBar(cats)}<input id=q placeholder="Search this shop" value="${esc(S.q)}"></div><div class=card id=tb>${table(rows,0)}</div></section>`}
-function rFind(){const q=S.q.toLowerCase(),all=ALL(),cats=[...new Set(all.map(i=>i.c))];let r=all.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)||a.p-b.p);
+function rFind(){const q=S.q.toLowerCase(),all=visible(ALL()),cats=[...new Set(all.map(i=>i.c))];let r=all.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)||a.p-b.p);
 const lim=200,more=r.length>lim;r=r.slice(0,lim);
 $('main').innerHTML=`<section id=pane class=wide><div class=card><h2>Find an item</h2><span class=muted>Searches every shop in ${CITY.name}. Same item at several shops? Compare prices here.</span>${catBar(cats)}<input id=q placeholder="e.g. rope, healing, longsword" value="${esc(S.q)}" autofocus></div><div class=card id=tb>${table(r,1)}${more?'<p class=muted>Showing first 200. Narrow your search.</p>':''}</div></section>`}
-function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));
+function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));const mt=$('magicOnly');mt.classList.toggle('on',S.magicOnly);mt.setAttribute('aria-pressed',S.magicOnly);
 const y=scrollY,f=document.activeElement&&document.activeElement.id=='q',pos=f?$('q').selectionStart:0;({s:rShops,f:rFind})[S.tab]();scrollTo(0,y);if(f&&$('q')){$('q').focus();$('q').setSelectionRange(pos,pos)}}
-function fillTb(){if(S.tab=='s'){const st=stock(S.shop),q=S.q.toLowerCase();$('tb').innerHTML=table(st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop})),0)}else render()}
+function fillTb(){if(S.tab=='s'){const st=visible(stock(S.shop)),q=S.q.toLowerCase();$('tb').innerHTML=table(st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop})),0)}else render()}
 $('main').onclick=e=>{const d=e.target.closest('[data-a]');if(!d)return;const a=d.dataset.a,v=d.dataset.v;if(d.tagName=='A')e.preventDefault();
 if(a=='open'){S.shop=+v;S.tab='s';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='city'){S.city=+v;CITY=CITIES[S.city];S.shop=0;S.dist='all';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='dist'){S.dist=v;save();render()}else if(a=='cat'){S.cat=v;render()}};
 $('main').oninput=e=>{if(e.target.id=='q'){S.q=e.target.value;S.tab=='s'?fillTb():render()}};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;S.cat='all';S.q='';save();render()}};
+$('magicOnly').onclick=()=>{S.magicOnly=!S.magicOnly;S.cat='all';save();render()};
 $('bx').onclick=()=>{$('io').value=JSON.stringify({dm:S.dm})};
 $('bi').onclick=()=>{try{const d=JSON.parse($('io').value);
 if(d.dm)S.dm=d.dm;else if(d.ev||d.mk||d.brew||d.inf!=null||d.cu){S.dm={ev:d.ev||[],brew:d.brew||{},mk:d.mk||{},cu:d.cu||[],inf:d.inf||0}}else throw 0;
