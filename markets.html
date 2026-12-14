@@ -10,6 +10,7 @@ header{padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center
 h1{font-size:18px;margin:0;color:var(--ac)}h2{margin:0 0 4px;font-size:16px}
 button,select,input,textarea{font:inherit;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:3px 7px;max-width:100%}
 button{cursor:pointer}button.on{background:var(--ac);color:var(--bg)}
+#tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.magicToggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}.sw{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:var(--bd);transition:background .2s;cursor:pointer}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s}.sw.on{background:var(--ac)}.sw.on::after{transform:translateX(16px)}.sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 a.back{font-size:14px;color:var(--fg);background:var(--cd);border:1px solid var(--bd);border-radius:4px;padding:3px 7px;text-decoration:none}a.back:hover{border-color:var(--ac)}
 main{display:flex;flex-wrap:wrap;gap:12px;padding:12px;align-items:flex-start;position:relative;z-index:1}
 #dir{flex:0 1 300px;min-width:240px;max-height:calc(100vh - 90px);overflow-y:auto;position:sticky;top:70px}#pane{flex:1 1 440px;min-width:0}#pane.wide{flex-basis:100%}
@@ -25,7 +26,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:3px 6px;border-bottom:1p
 #topbar .brand{font-weight:700;color:var(--ac);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 </style></head><body>
-<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button> <button data-t=f>Find an item</button></nav><button id=magicOnly aria-pressed=false>Hide non-magic items</button>
+<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button><button data-t=f>Find an item</button><span class=magicToggle id=magicToggleWrap><span>Hide non-magic</span><span id=magicOnly class=sw role=switch aria-checked=false tabindex=0 aria-label="Hide non-magic items"></span></span></nav>
 <details><summary>Save / load</summary><textarea id=io rows=4 cols=36 placeholder="DM prices auto-save in this browser. Export to copy them; paste saved data and press Import."></textarea><br><button id=bx>Export</button> <button id=bi>Import</button></details></header>
 <main id=main></main>
 <script>
@@ -180,14 +181,14 @@ ${catBar(cats)}<input id=q placeholder="Search this shop" value="${esc(S.q)}"></
 function rFind(){const q=S.q.toLowerCase(),all=visible(ALL()),cats=[...new Set(all.map(i=>i.c))];let r=all.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)||a.p-b.p);
 const lim=200,more=r.length>lim;r=r.slice(0,lim);
 $('main').innerHTML=`<section id=pane class=wide><div class=card><h2>Find an item</h2><span class=muted>Searches every shop in ${CITY.name}. Same item at several shops? Compare prices here.</span>${catBar(cats)}<input id=q placeholder="e.g. rope, healing, longsword" value="${esc(S.q)}" autofocus></div><div class=card id=tb>${table(r,1)}${more?'<p class=muted>Showing first 200. Narrow your search.</p>':''}</div></section>`}
-function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));const mt=$('magicOnly');mt.classList.toggle('on',S.magicOnly);mt.setAttribute('aria-pressed',S.magicOnly);
+function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));const mt=$('magicOnly');mt.classList.toggle('on',S.magicOnly);mt.setAttribute('aria-checked',S.magicOnly);
 const y=scrollY,f=document.activeElement&&document.activeElement.id=='q',pos=f?$('q').selectionStart:0;({s:rShops,f:rFind})[S.tab]();scrollTo(0,y);if(f&&$('q')){$('q').focus();$('q').setSelectionRange(pos,pos)}}
 function fillTb(){if(S.tab=='s'){const st=visible(stock(S.shop)),q=S.q.toLowerCase();$('tb').innerHTML=table(st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop})),0)}else render()}
 $('main').onclick=e=>{const d=e.target.closest('[data-a]');if(!d)return;const a=d.dataset.a,v=d.dataset.v;if(d.tagName=='A')e.preventDefault();
 if(a=='open'){S.shop=+v;S.tab='s';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='city'){S.city=+v;CITY=CITIES[S.city];S.shop=0;S.dist='all';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='dist'){S.dist=v;save();render()}else if(a=='cat'){S.cat=v;render()}};
 $('main').oninput=e=>{if(e.target.id=='q'){S.q=e.target.value;S.tab=='s'?fillTb():render()}};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;S.cat='all';S.q='';save();render()}};
-$('magicOnly').onclick=()=>{S.magicOnly=!S.magicOnly;S.cat='all';save();render()};
+const toggleMagic=()=>{S.magicOnly=!S.magicOnly;S.cat='all';save();render()};$('magicToggleWrap').onclick=toggleMagic;$('magicOnly').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();toggleMagic()}};
 $('bx').onclick=()=>{$('io').value=JSON.stringify({dm:S.dm})};
 $('bi').onclick=()=>{try{const d=JSON.parse($('io').value);
 if(d.dm)S.dm=d.dm;else if(d.ev||d.mk||d.brew||d.inf!=null||d.cu){S.dm={ev:d.ev||[],brew:d.brew||{},mk:d.mk||{},cu:d.cu||[],inf:d.inf||0}}else throw 0;
