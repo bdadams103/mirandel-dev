@@ -78,7 +78,8 @@ const NPCS=[
 ["Lady Miriel Ashford","Noblewoman","Plinth","Schemeing noblewoman who helped you get into the palace."],
 ["Emperor Lucan Marrow","Emperor - DEAD","Plinth","Former Emperor of Plinth"],
 ["Lord Alyn Reyne","Nobleman, Veteran","Plinth","Nobleman in Plinth"],
-["Alodan","Servant","Plinth","Palace servant who remembered Valerius' family after having his memory restored."]
+["Alodan","Servant","Plinth","Palace servant who remembered Valerius' family after having his memory restored."],
+["Sable","Thief","Amox","Drow leader of the Thieve's Guild in Amox"]
 ];
 function render(){const q=$('q').value.toLowerCase();
 const list=NPCS.filter(n=>!q||n.join(' ').toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
