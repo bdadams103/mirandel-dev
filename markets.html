@@ -157,7 +157,7 @@ function loc(t,c){const g=t.flags;let m=1;if(g.includes('f')&&c=='food')m*=.8;if
 const evf=(t,c)=>(S.dm.ev||[]).reduce((m,e)=>e.on&&e.t.includes(t.name)&&e.c.includes(c)?m*(1+e.p/100):m,1);
 function price(it,t){let c=it[2]*loc(t,it[1])*evf(t,it[1])*(1+(S.dm.inf||0)/100);if(t.maxRarity<it[3])c*=1.5;let p=Math.max(1,Math.round(c/100));
 // Amox magic prices use clean shelf numbers; Plinth keeps its own scale.
-if(t.name=='Amox'&&(it[1]=='magic'||(it[1]=='potion'&&/^(Potion|Elixir) /i.test(it[0])))){if(/^(Armor \+3|Vorpal Sword)/.test(it[0]))return 100000;if(p>400&&p<10000)p=Math.ceil(p/500)*500;else if(p>=10000)p=Math.ceil(p/5000)*5000}
+if(t.name=='Amox'&&(it[1]=='magic'||(it[1]=='potion'&&/^(Potion|Elixir) /i.test(it[0])))){if(/^(Armor \+3|Vorpal Sword)/.test(it[0]))return 100000;if(it[1]=='magic'&&/\(rare\)/.test(it[0])&&!/^Spell Scroll/.test(it[0]))return 4000;if(p>400&&p<10000)p=Math.ceil(p/500)*500;else if(p>=10000)p=Math.ceil(p/5000)*5000}
 return p}
 // Every item a shop sells: {n,c,p,src,note,mg,brew}
 function stock(si){const sh=CITY.shops[si],k=(S.dm.mk||{})[sh[0]]||0,I=ITEMS(),sp=i=>Math.max(1,Math.round(price(i,CITY)*(1+k/100)));
