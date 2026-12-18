@@ -61,6 +61,37 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 #topbar a.on{background:var(--accent);color:var(--panel)}
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
+
+/* Mobile and tablet touch pass */
+@media(max-width:900px){
+ #topbar{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #topbar::-webkit-scrollbar{display:none}
+ #topbar a{min-height:40px;display:inline-flex;align-items:center;padding:8px 11px}
+ button,input,select,textarea{font-size:16px}
+}
+
+@media(max-width:900px){
+ #tools{left:8px;right:8px;top:calc(50px + env(safe-area-inset-top,0px));flex-wrap:wrap;max-width:calc(100% - 16px)}
+ #tools button,#tools a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px}
+ #searchWrap{flex:1 1 160px;min-width:140px}
+ #q{width:100%!important;min-height:44px;font-size:16px!important}
+ #sugg{max-height:min(240px,45dvh)}
+ #rp{left:8px;right:8px;width:auto;top:calc(154px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 176px);overflow:auto}
+ #rp button,#rp input{min-height:44px}
+ #cards{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:45dvh;z-index:15}
+ .card{padding:14px 16px}
+ .card p{font-size:16px;line-height:1.55}
+ .card .x{width:44px;height:44px;right:4px;top:4px;padding:0}
+ .citylink{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+ #layers{left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 16px);padding:8px 12px}
+ .lrow{min-height:40px;padding:4px 0}
+ .pin::before{content:"";position:absolute;inset:-13px;border-radius:50%}
+ #hint{display:none}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #cards{left:auto;width:min(380px,52vw);max-height:calc(100dvh - 70px)}
+ #rp{right:auto;width:min(340px,52vw)}
+}
 </style></head><body>
 <nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of the City of Freetown" src="assets/Freetown.jpg"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
