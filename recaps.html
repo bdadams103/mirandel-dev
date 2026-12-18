@@ -52,6 +52,14 @@ main{padding:12px;max-width:880px;margin:0 auto;position:relative;z-index:1}
 }
 
 @media(max-width:700px){#topbar.open .brand{margin-right:auto}#topbar.open #menuBtn{order:2}#topbar.open a:not(.brand){order:3}}
+
+/* Full-screen phone menu */
+@media(max-width:700px){
+ #topbar.open{position:fixed;inset:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:40;align-content:flex-start;gap:8px;margin:0;padding:14px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--rule,var(--bd));border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.65)}
+ #topbar.open .brand{min-height:48px;font-size:20px}
+ #topbar.open #menuBtn{min-height:48px;min-width:76px}
+ #topbar.open a:not(.brand){flex:1 1 100%;min-height:58px;margin-top:0;padding:12px 16px;justify-content:flex-start;font-size:19px;border:1px solid var(--rule,var(--bd));border-radius:8px;background:rgba(255,255,255,.025)}
+}
 </style></head><body>
 <header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a class="on" href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Session Recaps <span>Newest first</span></h1></header>
 <main id="list"></main>
