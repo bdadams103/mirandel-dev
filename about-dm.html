@@ -54,6 +54,8 @@ a{color:var(--ac)}
  #topbar a:not(.brand){display:none}
  #topbar.open a:not(.brand){display:inline-flex;flex:1 1 42%;justify-content:center;margin-top:4px}
 }
+
+@media(max-width:700px){#topbar.open .brand{margin-right:auto}#topbar.open #menuBtn{order:2}#topbar.open a:not(.brand){order:3}}
 </style></head><body>
 <header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>About the DM</h1></header>
 <main>

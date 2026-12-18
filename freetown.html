@@ -121,6 +121,21 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 @media(max-width:900px) and (orientation:landscape){
  #cards{max-height:calc(100dvh - 70px)}
 }
+
+/* Collapsible map controls */
+#controlsBtn{display:none}
+#mapControls{display:contents}
+@media(max-width:900px){
+ #topbar.open .brand{margin-right:auto}
+ #topbar.open #menuBtn{order:2}
+ #topbar.open a:not(.brand){order:3}
+ #controlsBtn{display:inline-flex;align-items:center;gap:8px;position:absolute;left:8px;top:calc(60px + env(safe-area-inset-top,0px));z-index:18;min-height:44px;padding:8px 13px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45);font:inherit;font-size:15px;cursor:pointer}
+ #mapControls{display:none;position:absolute;left:8px;top:calc(112px + env(safe-area-inset-top,0px));z-index:17;width:min(380px,calc(100% - 16px));max-height:calc(100dvh - 124px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;flex-direction:column;gap:8px;padding-right:2px}
+ body.controls-open #mapControls{display:flex}
+ #mapControls #tools,#mapControls #layers{position:static;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-width:none}
+ #mapControls #layers{padding:10px 14px}
+ #rp{top:calc(112px + env(safe-area-inset-top,0px))}
+}
 </style></head><body>
 <nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of the City of Freetown" src="assets/Freetown.jpg"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
@@ -254,4 +269,4 @@ function setPins(on){
   if(row){row.addEventListener("click",function(){toggle();});}
 })();
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
-</script><script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script></body></html>
+</script><script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script><script>(function(){var tools=document.getElementById('tools'),layers=document.getElementById('layers');if(!tools||document.getElementById('controlsBtn'))return;var wrap=document.createElement('div');wrap.id='mapControls';tools.parentNode.insertBefore(wrap,tools);wrap.appendChild(tools);if(layers)wrap.appendChild(layers);var b=document.createElement('button');b.id='controlsBtn';b.type='button';b.textContent='\u2630 Map controls';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mapControls');wrap.parentNode.insertBefore(b,wrap);function setOpen(o){document.body.classList.toggle('controls-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){setOpen(!document.body.classList.contains('controls-open'))});var plot=document.getElementById('bPlot');if(plot)plot.addEventListener('click',function(){setOpen(false)});var sugg=document.getElementById('sugg');if(sugg)sugg.addEventListener('click',function(){setOpen(false)})})();</script></body></html>
