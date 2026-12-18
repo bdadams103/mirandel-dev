@@ -39,8 +39,17 @@ table{width:100%;border-collapse:collapse}th,td{padding:5px 8px;border-bottom:1p
  td:first-child{white-space:normal}
  .card{overflow-wrap:anywhere}
 }
+
+/* Phone navigation menu */
+#menuBtn{display:none}
+@media(max-width:700px){
+ #topbar{flex-wrap:wrap;overflow:visible;height:auto;min-height:calc(52px + env(safe-area-inset-top,0px));padding-bottom:6px}
+ #menuBtn{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-width:64px;min-height:40px;padding:8px 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer}
+ #topbar a:not(.brand){display:none}
+ #topbar.open a:not(.brand){display:inline-flex;flex:1 1 42%;justify-content:center;margin-top:4px}
+}
 </style></head><body>
-<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a class="on" href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>The Pantheon <span>Sixteen gods</span></h1></header>
+<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a class="on" href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>The Pantheon <span>Sixteen gods</span></h1></header>
 <main id="list"></main>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -68,4 +77,4 @@ const GODS=[
 ["Umbra","Goddess of Secrets","Lawful Evil / Neutral Evil"]
 ];
 $('list').innerHTML=`<div class=card><table><tr><th>God<th>Domain<th>Alignment</tr>${GODS.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<tr><td>${esc(g[0])}<td>${esc(g[1])}<td>${esc(g[2])}</tr>`).join('')}</table></div>`;
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script></body></html>
