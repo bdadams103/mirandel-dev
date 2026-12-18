@@ -130,7 +130,12 @@ const CITIES=[
 ['The Deep Cellar','The Noble Ring','Wine merchant Aldric sells fine wines',['food'],'wine|ale',''],
 ['South Quay Shipwrights','The Harbor','Human shipwright Quan builds hulls and boats',['gear'],'boat|ship|rowboat|rope','cap of water|ring of water'],
 ['The Salted Mug','The Harbor','Dockside tavern run by Meg, a sailor turned tavernkeep',['food','lodging'],'ale|meal|poor|wine',''],
-['The Tide Market','The Harbor','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]}]; // end of shops, end of the Towns city, end of CITIES
+['The Tide Market','The Harbor','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]},
+{name:'Freetown',econ:1,shops:[
+["Chaff's Shipwrights",'The Docks','Shipyard run by Chaff and Clem',['gear'],'boat|ship','cap of water|folding boat|ring of water'],
+["Flores' Runepowder",'The Docks','Explosives and curios for ships and adventurers',['potion'],'potion of healing|potion of heroism|potion of growth|potion of invulnerability|elixir','wand of pyro|wand of magic|wand of web|necklace of fireballs|dust of disappearance'],
+["Jethro's Wonders",'The Docks','Magic items and rare curios',['gear'],'','bag of|broom|cloak|ring of|amulet|pearl|stone of|goggles|immovable|driftglobe|orb of|alchemy|lantern of|mizzium|portable hole|figurine|all-purpose|medallion|helm of comprehending|gem of seeing|periapt'],
+["Tonk's Textiles",'The Docks','Clothing, custom orders, and magic garments',['gear'],'clothes','clothes of|cloak|boots of|mantle|gloves of|slippers']]}]; // end of shops, end of CITIES
 const K2='amoxPlayerMarket1'; // kept so existing saved DM prices still load
 let CITY=CITIES[0]; // the city whose shops and prices are showing
 const DIST=()=>[...new Set(CITY.shops.map((s,i)=>[s,i]).filter(x=>visible(stock(x[1])).length).map(x=>x[0][1]))]; // districts with magic stock

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City of Freetown – Interactive Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100d0b;--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}}
+:root[data-theme="dark"]{--panel:#211a16;--ink:#f5ead9;--accent:#ff9040;--rule:#453529;--route:#ffd166}
+html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georgia,"Times New Roman",serif;overflow:hidden;color:var(--ink)}
+/* EDIT: map backdrop, trial: forest photo behind the map. Remove the url() to go back to plain dark. */
+#view{position:absolute;top:calc(42px + env(safe-area-inset-top,0px));right:0;bottom:0;left:0;touch-action:none;cursor:grab;overflow:hidden;background:linear-gradient(rgba(20,18,14,.5),rgba(20,18,14,.6)),#1b1a17 url(assets/bg-forest.jpg) center/cover}
+#view.plot{cursor:crosshair}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;--inv:1}
+#world img{display:block;user-select:none;-webkit-user-drag:none}
+#route{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #ffb35c;box-shadow:0 0 0 1.5px #2b2216,0 0 7px #000;cursor:pointer;transform:scale(var(--inv));box-sizing:border-box}
+.pin.region{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px dashed #fff;background:rgba(255,179,92,.55)}
+.pin:hover,.pin.on{background:rgba(255,179,92,.45);z-index:5}
+.pin::after{content:attr(data-n);position:absolute;left:50%;bottom:125%;transform:translateX(-50%);background:var(--panel);color:var(--ink);padding:2px 7px;border-radius:4px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;border:1px solid var(--rule)}
+.pin:hover::after{opacity:1}
+.wp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--route);color:#fff;font:700 11px/20px 'Alegreya',Georgia,serif;text-align:center;border:2px solid #fff;box-shadow:0 0 4px #000;transform:scale(var(--inv));pointer-events:none;box-sizing:content-box}
+.ui{position:absolute;background:var(--panel);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+#tools{left:12px;top:calc(54px + env(safe-area-inset-top,0px));display:flex;gap:6px;padding:6px}
+#layers{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:14px;z-index:10}
+#layers h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0;cursor:pointer}
+.lrow span{white-space:nowrap}
+.sw{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:var(--rule);transition:background .2s;cursor:pointer}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s}
+.sw.on{background:var(--accent)}
+.sw.on::after{transform:translateX(16px)}
+.sw.disabled{opacity:.45;cursor:default}
+button{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.active{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+#rp{left:12px;top:calc(102px + env(safe-area-inset-top,0px));width:300px;padding:10px 12px;display:none;font-size:14px}
+#rp h3{margin:0 0 4px;font-size:16px;color:var(--accent)}
+#rp p{margin:4px 0;font-size:13px;opacity:.85}
+#rp table{width:100%;border-collapse:collapse;margin:6px 0}
+#rp td{padding:3px 0;border-top:1px solid var(--rule)}
+#rp td:last-child{text-align:right;font-weight:700}
+#rp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#rp input{width:70px;font:inherit;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:2px 4px}
+#cards{position:absolute;right:12px;top:calc(54px + env(safe-area-inset-top,0px));width:320px;max-height:calc(100% - 66px);overflow:auto;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.card{pointer-events:auto;position:relative;padding:12px 14px}
+.card h2{margin:0 26px 0 0;font-size:19px;color:var(--accent)}
+.card small{display:block;margin:0 0 6px;font-style:italic;opacity:.7}
+.card p{margin:0;font-size:14.5px;line-height:1.5}
+.card .x{position:absolute;right:8px;top:8px;padding:0 8px;font-size:18px;line-height:24px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:12px;color:#b3a28c;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:10px;pointer-events:none;white-space:nowrap}
+@media(max-width:640px){#cards{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:45%}#rp{left:8px;right:8px;width:auto;bottom:auto;top:calc(102px + env(safe-area-inset-top,0px))}#hint{display:none}}
+.citylink{display:inline-block;margin:10px 6px 0 0;padding:5px 12px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);text-decoration:none;font-size:14px}
+.citylink:hover{background:var(--accent);color:var(--panel)}
+
+#topbar{position:absolute;top:0;left:0;right:0;height:calc(42px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:2px;padding-left:10px;padding-right:10px;background:var(--panel);border-bottom:1px solid var(--rule);font-size:14px;box-sizing:border-box;overflow-x:auto}
+#topbar a{color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:6px;white-space:nowrap}
+#topbar a:hover{text-decoration:underline}
+#topbar a.on{background:var(--accent);color:var(--panel)}
+#topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
+#topbar .brand.on{color:var(--panel)}
+</style></head><body>
+<nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
+<div id="view"><div id="world"><img id="map" alt="Map of the City of Freetown" src="assets/Freetown.jpg"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
+<div id="tools" class="ui"><button id="bPlot">Plot route</button><button id="bIn">+</button><button id="bOut">−</button><button id="bFit">Reset view</button><a id="bWorld" href="#" style="display:none;font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;text-decoration:none">← World map</a><a id="bMarkets" href="markets.html?city=Freetown" style="font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;text-decoration:none">Freetown shops</a><span id="searchWrap" style="position:relative;display:inline-flex"><input id="q" type="text" placeholder="Search places…" autocomplete="off" style="font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;width:170px"><div id="sugg" style="position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:none;max-height:240px;overflow:auto;z-index:20;text-align:left"></div></span></div><div id="layers" class="ui"><h3>Map layers</h3><div class="lrow"><span>Pins</span><div class="sw on" id="sw-pins"></div></div></div>
+<div id="rp" class="ui"><h3>Travel route</h3><p id="rhelp">Click the map (or a location) to add points. Esc clears the route.</p><div id="rres"></div><div class="row"><button id="bUndo">Undo point</button><button id="bClear">Clear (Esc)</button></div><div class="row" style="margin-top:8px"><label for="mw" style="font-size:13px">Map width ≈</label><input id="mw" type="number" min="1" step="any"><span style="font-size:13px">miles (art is not to scale)</span></div></div>
+<div id="cards"></div>
+<div id="hint">Drag to pan · scroll or pinch to zoom · click a ring for details</div>
+<script>
+// ---- EDIT HERE: settings -------------------------------------------------
+var MAP_WIDTH_MILES=1.5;           // real-world width of the map in miles (the art is "not to scale", so this is approximate); players can also change it in the route panel
+var WORLD_URL="world.html";        // link back to the world map ("" hides the button)
+var DAY_HOURS=8;                   // travel hours per day (5.5e: 8 hours)
+var MODES=[                        // miles per hour; D&D 5.5e pace: slow 2, normal 3, fast 4 mph; mounts = speed ft ÷ 10
+ ["Walking – slow",2],["Walking – normal",3],["Walking – fast",4],
+ ["Wagon",2],["Carriage",4],["Horse (riding)",6]];
+// ---- Locations: [name, x, y, kind, text] (x,y in pixels on the regional map) -------
+var PLACES=[
+["The Docks", 930, 1360, "District", "The docks are the lifeblood of Freetown. Ships unload at all hours, warehouses stand open to buyers with coin, and prices change with every tide. Almost no taxes exist in the city, and the Docks are the primary location of merchants and tradespeople."],
+["The Greens", 610, 355, "District", "The primary neighborhood for the elites of the city. Wide streets, walled houses, gardens, and private guards set it apart from the noise of the Docks. The airship dock, the Grand Directorate, and three religious locations are here."],
+["Centertown", 1410, 380, "District", "Primarily residences. Dockworkers, clerks, craftsmen, sailors between ships, and families who cannot afford the Greens live here. The smaller market of the city lies in the center, and four main taverns serve travelers."],
+["The Freeport Quays", 1050, 1240, "Landmark", "The main docks of Freetown. There is no customs house and no toll gate. A harbor clerk records each ship, its captain, and its berth, and the captain pays the owner of the berth directly."],
+["Chaff's Shipwrights", 430, 1320, "Landmark", "A shipyard run by Chaff and Clem, a husband and wife. Chaff builds and repairs hulls, and Clem handles the money, the timber contracts, and unruly customers."],
+["Flores' Runepowder", 650, 1120, "Landmark", "A shop for explosives and curios, run by Flores. Most of her trade is runepowder for ship cannons, sold by the keg to captains and privateers. She also stocks items for adventurers."],
+["Jethro's Wonders", 900, 1080, "Landmark", "A magic item and curios shop, stocked with all sorts of rare and elusive items. Jethro buys from salvagers, retired adventurers, and captains who found something in a hold that they would rather turn into coin."],
+["Tonk's Textiles", 1180, 1060, "Landmark", "A clothing shop run by Tonk. Custom orders are allowed, and magic clothes are often found here as well. Wealthy customers are taken to the back room to see cloaks, boots, and garments with enchantments worked into the seams."],
+["The Sailors' Exchange", 760, 1210, "Landmark", "An open hall near the quays where captains hire crews, merchants post cargo, and travelers look for passage. Notices cover the walls in several languages."],
+["The Grand Directorate", 520, 640, "Landmark", "A walled and massive structure in the middle of the Greens, and the seat of the Free Cities' Alliance. Delegates from the Free Cities meet here to argue trade, piracy, defense, and the limits of each city's independence."],
+["The Airship Dock", 330, 680, "Landmark", "A raised stone dock and mooring tower where runepowder airships travel to and from Amox. Passage is expensive, and the passengers are merchants, delegates, wealthy travelers, and people carrying messages that cannot wait for a ship."],
+["Statue of Syl", 405, 850, "Landmark", "A tall statue of Syl, Goddess of Winds, standing near the airship docks. Ribbons, feathers, and small bells are tied to the rail around its base by passengers and crews."],
+["Temple of Persana", 690, 515, "Landmark", "The larger of the two true temples in the Greens, east of the Grand Directorate. Persana is Goddess of Seas and Freedom, and her temple is open to sailors, captains, escaped slaves, and anyone else."],
+["Temple of Lumina", 805, 585, "Landmark", "A bright temple across from the Temple of Persana, dedicated to Lumina, Goddess of Light and Hope. Its lamps are lit before dawn and kept burning until full dark."],
+["Centertown Market", 1420, 560, "Landmark", "The smaller market of Freetown, held in an open square at the center of the district. Stall positions are claimed by arrival, not assigned by the city, so sellers wake before dawn to take the best spots."],
+["The Open Ledger", 1280, 700, "Landmark", "A clean and busy tavern favored by clerks, factors, and merchants who are not rich enough for residences or buildings in the Greens."],
+["The Salt Wife", 1560, 760, "Landmark", "A sailors' tavern with long tables, cheap fish stew, and rooms upstairs. Crews drink here after a crossing, and captains who need hands know to send word to the bar."],
+["The Gilded Anchor", 1370, 880, "Landmark", "A better tavern for travelers with coin, ship officers, and merchants waiting on cargo. It has private rooms, a guarded stable yard, and a dining room where the food is plain but hot."],
+["The Last Coin", 1510, 620, "Landmark", "A cheap tavern near the market, open late and loud most nights. Rooms cost little, and the locks are poor. Lots of illegal gambling and deals go on here after dark."]
+];
+var LINKS={};   // place name → [[button text, page], …]; pages are relative to this file
+// ---- Map engine ---------------------------------------------------------
+var $=function(i){return document.getElementById(i)};
+var BX=2048,BY=1536,img=$("map"),W=2048,H=1536;
+var view=$("view"),world=$("world"),cards=$("cards");
+var T={s:1,x:0,y:0},minS=.1,maxS=4,plot=false,pts=[];
+try{var sv=localStorage.getItem("freetownMW");if(sv)MAP_WIDTH_MILES=+sv||MAP_WIDTH_MILES}catch(e){}
+img.width=W;img.height=H;$("route").setAttribute("width",W);$("route").setAttribute("height",H);
+function apply(){world.style.transform="translate("+T.x+"px,"+T.y+"px) scale("+T.s+")";world.style.setProperty("--inv",1/T.s)}
+function fit(){var vw=view.clientWidth,vh=view.clientHeight;minS=Math.min(vw/W,vh/H);T.s=minS;T.x=(vw-W*T.s)/2;T.y=(vh-H*T.s)/2;apply()}
+function zoomAt(cx,cy,f){var n=Math.max(minS,Math.min(maxS,T.s*f)),k=n/T.s;T.x=cx-(cx-T.x)*k;T.y=cy-(cy-T.y)*k;T.s=n;apply()}
+function toMap(cx,cy){var r=view.getBoundingClientRect();return[(cx-r.left-T.x)/T.s,(cy-r.top-T.y)/T.s]}
+window.addEventListener("resize",function(){var w=T.s===minS;minS=Math.min(view.clientWidth/W,view.clientHeight/H);if(w)fit();else zoomAt(0,0,1)});
+// pins
+PLACES.forEach(function(p,i){var d=document.createElement("div");d.className="pin"+(/Region|Water|Landmark/.test(p[3])?" region":"");d.dataset.n=p[0];d.dataset.i=i;d.style.left=p[1]*W/BX+"px";d.style.top=p[2]*H/BY+"px";d.setAttribute("role","button");d.setAttribute("aria-label",p[0]);world.appendChild(d)});
+world.addEventListener("click",function(e){var d=e.target.closest(".pin");if(!d)return;e.stopPropagation();var p=PLACES[+d.dataset.i];if(plot){addPt(parseFloat(d.style.left),parseFloat(d.style.top))}else showCard(+d.dataset.i)});
+// pan / pinch / click-to-plot
+var ptr={},moved=false,last=0,startXY=null;
+view.addEventListener("pointerdown",function(e){if(e.target.closest(".ui,#cards"))return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};if(Object.keys(ptr).length===1){moved=false;startXY=[e.clientX,e.clientY]}last=0;view.style.cursor=plot?"crosshair":"grabbing"});
+view.addEventListener("pointermove",function(e){var p=ptr[e.pointerId];if(!p)return;var ids=Object.keys(ptr);
+ if(ids.length===1){var dx=e.clientX-p.x,dy=e.clientY-p.y;if(!moved&&Math.hypot(e.clientX-startXY[0],e.clientY-startXY[1])>6){moved=true;try{view.setPointerCapture(e.pointerId)}catch(x){}}if(moved){T.x+=dx;T.y+=dy;apply()}p.x=e.clientX;p.y=e.clientY}
+ else if(ids.length===2){moved=true;var o=ptr[ids.find(function(k){return k!=e.pointerId})];var d0=Math.hypot(p.x-o.x,p.y-o.y);p.x=e.clientX;p.y=e.clientY;var d1=Math.hypot(p.x-o.x,p.y-o.y);if(d0>0){var r=view.getBoundingClientRect();zoomAt((p.x+o.x)/2-r.left,(p.y+o.y)/2-r.top,d1/d0)}}});
+function up(e){if(!ptr[e.pointerId])return;var single=Object.keys(ptr).length===1;delete ptr[e.pointerId];view.style.cursor="";
+ if(single&&!moved&&plot&&e.type==="pointerup"&&!e.target.closest(".pin")){var m=toMap(e.clientX,e.clientY);if(m[0]>=0&&m[1]>=0&&m[0]<=W&&m[1]<=H)addPt(m[0],m[1])}}
+view.addEventListener("pointerup",up);view.addEventListener("pointercancel",up);
+view.addEventListener("wheel",function(e){e.preventDefault();var r=view.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0017)))},{passive:false});
+// info cards
+function showCard(i){var ex=cards.querySelector('[data-i="'+i+'"]');if(ex)return;var p=PLACES[i],c=document.createElement("div");c.className="card ui";c.dataset.i=i;
+ var h=document.createElement("h2");h.textContent=p[0];var s=document.createElement("small");s.textContent=p[3];var t=document.createElement("p");t.textContent=p[4];
+ var x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Close");x.onclick=function(){c.remove();mark()};
+ c.append(h,s,t,x);cards.appendChild(c);
+ (LINKS[p[0]]||[]).forEach(function(l){var a=document.createElement("a");a.className="citylink";a.href=l[1];a.textContent=l[0];c.appendChild(a)});while(cards.children.length>3)cards.firstChild.remove();mark()}
+function mark(){var on={};[].forEach.call(cards.children,function(c){on[c.dataset.i]=1});[].forEach.call(world.querySelectorAll(".pin"),function(d){d.classList.toggle("on",!!on[d.dataset.i])})}
+// route plotting
+function addPt(x,y){pts.push([x,y]);drawRoute()}
+function fmt(h){if(h<1)return Math.max(1,Math.round(h*60))+" min";var d=Math.floor(h/DAY_HOURS+1e-9),r=Math.round((h-d*DAY_HOURS)*10)/10;if(r>=DAY_HOURS){d++;r=0}return(d?d+" d ":"")+(r?r+" h":"").trim()}
+function drawRoute(){[].forEach.call(world.querySelectorAll(".wp"),function(n){n.remove()});
+ $("line").setAttribute("points",pts.map(function(p){return p[0]+","+p[1]}).join(" "));
+ pts.forEach(function(p,i){var w=document.createElement("div");w.className="wp";w.textContent=i+1;w.style.left=p[0]+"px";w.style.top=p[1]+"px";world.appendChild(w)});
+ var px=0;for(var i=1;i<pts.length;i++)px+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ var mi=px/W*MAP_WIDTH_MILES,html="";
+ if(pts.length<2){html="<p>Add at least two points to measure a route.</p>"}
+ else{html="<p><b>"+(Math.round(mi*10)/10).toLocaleString()+" miles</b> over "+(pts.length-1)+" leg"+(pts.length>2?"s":"")+" (straight lines)</p><table>"+MODES.map(function(m){return"<tr><td>"+m[0]+" <span style='opacity:.6'>("+m[1]+" mph)</span></td><td>"+fmt(mi/m[1])+"</td></tr>"}).join("")+"</table><p>Assumes "+DAY_HOURS+" travel hours per day.</p>"}
+ $("rres").innerHTML=html;setPlot(plot||pts.length>0)}
+function setPlot(on){plot=on;view.classList.toggle("plot",on);$("bPlot").classList.toggle("active",on);$("rp").style.display=(on||pts.length)?"block":"none"}
+function clearRoute(){pts=[];drawRoute();setPlot(false)}
+$("bPlot").onclick=function(){if(plot&&!pts.length)setPlot(false);else if(plot)clearRoute();else{setPlot(true);drawRoute()}};
+$("bUndo").onclick=function(){pts.pop();drawRoute()};$("bClear").onclick=clearRoute;
+$("bIn").onclick=function(){zoomAt(view.clientWidth/2,view.clientHeight/2,1.4)};$("bOut").onclick=function(){zoomAt(view.clientWidth/2,view.clientHeight/2,1/1.4)};$("bFit").onclick=fit;
+$("mw").value=MAP_WIDTH_MILES;$("mw").onchange=function(){var v=+this.value;if(v>0){MAP_WIDTH_MILES=v;try{localStorage.setItem("freetownMW",v)}catch(e){}drawRoute()}};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){clearRoute()}});
+if(WORLD_URL){var a=$("bWorld");a.href=WORLD_URL;a.style.display="inline-block"}
+fit();
+// ---- Search: jump to a place on this map, or step out to the world map ----
+function jumpTo(i){var p=PLACES[i],mx=p[1]*W/BX,my=p[2]*H/BY;T.s=Math.min(maxS,Math.max(minS,minS*3));T.x=view.clientWidth/2-mx*T.s;T.y=view.clientHeight/2-my*T.s;apply();showCard(i);}
+function findPlace(name){name=(name||"").trim().toLowerCase();for(var i=0;i<PLACES.length;i++){if(PLACES[i][0].toLowerCase()===name)return i;}return -1;}
+function goPlace(name){
+  var i=findPlace(name);
+  if(i>=0){jumpTo(i);return true;}
+  var n=(name||"").trim();
+  if(n){location.href=WORLD_URL+"?place="+encodeURIComponent(n);}
+  return false;
+}
+(function(){
+  var q=$("q"),sugg=$("sugg");
+  function render(){
+    var v=q.value.trim().toLowerCase();
+    if(!v){sugg.style.display="none";sugg.innerHTML="";return;}
+    var m=PLACES.map(function(p){return p[0];}).filter(function(n){return n.toLowerCase().indexOf(v)>=0;}).slice(0,8);
+    if(!m.length){sugg.innerHTML='<div style="padding:6px 10px;color:var(--ink);opacity:.7">No match on this map — press Enter to try the world map</div>';sugg.style.display="block";return;}
+    sugg.innerHTML=m.map(function(n){return '<div data-n="'+n.replace(/"/g,"&quot;")+'" style="padding:6px 10px;cursor:pointer;color:var(--ink)">'+n+'</div>';}).join("");
+    sugg.style.display="block";
+  }
+  q.addEventListener("input",render);
+  q.addEventListener("keydown",function(e){if(e.key==="Enter"){var f=sugg.querySelector("[data-n]");if(f){goPlace(f.getAttribute("data-n"));}else{goPlace(q.value);}sugg.style.display="none";}});
+  sugg.addEventListener("click",function(e){var d=e.target.closest("[data-n]");if(d){q.value=d.getAttribute("data-n");goPlace(q.value);sugg.style.display="none";}});
+  document.addEventListener("click",function(e){if(!e.target.closest("#searchWrap"))sugg.style.display="none";});
+})();
+
+// Pins toggle: Material-style switch in the side panel.
+function setPins(on){
+  var pins=world.querySelectorAll(".pin");
+  for(var i=0;i<pins.length;i++){pins[i].style.display=on?"":"none";}
+}
+(function(){
+  var sw=document.getElementById("sw-pins");
+  if(!sw)return;
+  var row=sw.closest(".lrow");
+  function toggle(){
+    sw.classList.toggle("on");
+    setPins(sw.classList.contains("on"));
+  }
+  sw.addEventListener("click",function(e){e.stopPropagation();toggle();});
+  if(row){row.addEventListener("click",function(){toggle();});}
+})();
+try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
+</script></body></html>
