@@ -95,30 +95,30 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&
 // ['Name', priceInCp] or ['Name', priceInCp, rarity, 'Source'].
 // Rarity: 1 common, 2 uncommon, 3 rare, 4 very rare. Source defaults to PHB.
 const mkI=(c,l,r)=>l.map(a=>[a[0],c,a[1],a[2]||1,a[3]||r||'PHB']);
-const B=[...mkI('potion',[['Potion of Healing (common)',5000],['Potion of Climbing (common)',5000],['Potion of Greater Healing (uncommon)',15000,3,'DMG'],['Potion of Water Breathing (uncommon)',20000,3,'DMG'],['Potion of Resistance (uncommon)',20000,3,'DMG'],['Potion of Superior Healing (rare)',50000,4,'DMG'],['Potion of Supreme Healing (very rare)',500000,4,'DMG'],['Potion of Invisibility (very rare)',500000,4,'DMG']]),
+const B=[...mkI('potion',[['Potion of Healing (common)',5000],['Potion of Climbing (common)',5000],['Potion of Greater Healing (uncommon)',10000,3,'DMG'],['Potion of Water Breathing (uncommon)',20000,3,'DMG'],['Potion of Resistance (uncommon)',20000,3,'DMG'],['Potion of Superior Healing (rare)',50000,4,'DMG'],['Potion of Supreme Healing (very rare)',150000,4,'DMG'],['Potion of Invisibility (very rare)',500000,4,'DMG']]),
 ...mkI('magic',[['Moon-Touched Sword (common)',10000,2,'XGtE'],['Staff of Flowers (common)',10000,2,'XGtE'],['Wand of Pyrotechnics (common)',10000,2,'XGtE'],['Cloak of Billowing (common)',10000,2,'XGtE'],['Orb of Direction (common)',10000,2,'XGtE'],['Clothes of Mending (common)',10000,2,'XGtE'],['Tankard of Sobriety (common)',10000,2,'XGtE'],['Enduring Spellbook (common)',10000,2,'XGtE'],['Ear Horn of Hearing (common)',10000,2,'XGtE'],['Bead of Nourishment (common)',10000,2,'XGtE'],
-['Spell Scroll, cantrip-1st (common)',5000,2,'DMG'],['Spell Scroll, 2nd-3rd (uncommon)',30000,3,'DMG'],['Spell Scroll, 4th-5th (rare)',200000,4,'DMG'],['Spell Scroll, 6th-8th (very rare)',2000000,4,'DMG'],
-['Weapon +1 (uncommon)',40000,3,'DMG'],['Bag of Holding (uncommon)',40000,3,'DMG'],['Cloak of Protection (uncommon)',100000,3,'DMG'],['Boots of Elvenkind (uncommon)',40000,3,'DMG'],['Cloak of Elvenkind (uncommon)',40000,3,'DMG'],['Goggles of Night (uncommon)',40000,3,'DMG'],['Rope of Climbing (uncommon)',40000,3,'DMG'],['Wand of Magic Missiles (uncommon)',40000,3,'DMG'],['Wand of Secrets (uncommon)',40000,3,'DMG'],['Immovable Rod (uncommon)',80000,3,'DMG'],['Alchemy Jug (uncommon)',40000,3,'DMG'],['Driftglobe (uncommon)',40000,3,'DMG'],['Pearl of Power (uncommon)',80000,3,'DMG'],['Brooch of Shielding (uncommon)',40000,3,'DMG'],['Lantern of Revealing (uncommon)',40000,3,'DMG'],
-['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',400000,4,'DMG'],
+['Spell Scroll, cantrip (common)',2500,2,'DMG'],['Spell Scroll, 1st (common)',10000,2,'DMG'],['Spell Scroll, 2nd (uncommon)',20000,3,'DMG'],['Spell Scroll, 3rd (uncommon)',50000,3,'DMG'],['Spell Scroll, 4th (rare)',100000,4,'DMG'],['Spell Scroll, 5th (rare)',250000,4,'DMG'],['Spell Scroll, 6th (very rare)',800000,4,'DMG'],['Spell Scroll, 7th (very rare)',1500000,4,'DMG'],['Spell Scroll, 8th (very rare)',2500000,4,'DMG'],
+['Weapon +1 (uncommon)',40000,3,'DMG'],['Bag of Holding (uncommon)',40000,3,'DMG'],['Cloak of Protection (uncommon)',100000,3,'DMG'],['Boots of Elvenkind (uncommon)',80000,3,'DMG'],['Cloak of Elvenkind (uncommon)',80000,3,'DMG'],['Goggles of Night (uncommon)',40000,3,'DMG'],['Rope of Climbing (uncommon)',40000,3,'DMG'],['Wand of Magic Missiles (uncommon)',40000,3,'DMG'],['Wand of Secrets (uncommon)',40000,3,'DMG'],['Immovable Rod (uncommon)',80000,3,'DMG'],['Alchemy Jug (uncommon)',40000,3,'DMG'],['Driftglobe (uncommon)',40000,3,'DMG'],['Pearl of Power (uncommon)',80000,3,'DMG'],['Brooch of Shielding (uncommon)',80000,3,'DMG'],['Lantern of Revealing (uncommon)',40000,3,'DMG'],
+['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',600000,4,'DMG'],
 ['Weapon +3 (very rare)',2500000,4,'DMG'],['Armor +2 (very rare)',2500000,4,'DMG'],['Armor +3 (legendary)',10000000,4,'DMG'],['Vorpal Sword (legendary)',10000000,4,'DMG']]), ...mkI('magic',[
 ['Sentinel Shield (uncommon)',100000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',150000,3,'DMG'],['Adamantine Armor (uncommon)',150000,3,'DMG'],['Slippers of Spider Climbing (uncommon)',80000,3,'DMG'],['Stone of Good Luck (uncommon)',100000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',200000,3,'DMG'],
 ['Sun Blade (rare)',400000,4,'DMG'],['Ring of Free Action (rare)',400000,4,'DMG'],['Broom of Flying (uncommon)',100000,3,'DMG'],['Mizzium Apparatus (uncommon)',100000,3,'GGR'],['Gloves of Thievery (uncommon)',100000,3,'DMG'],['Ring of Spell Storing (rare)',600000,4,'DMG']]),
 ...mkI('potion',[
-['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG'],
-['Elixir of Health (rare)',50000,4,'DMG'],['Potion of Invulnerability (rare)',100000,4,'DMG']]),
+['Potion of Heroism (uncommon)',30000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG'],
+['Elixir of Health (rare)',30000,4,'DMG'],['Potion of Invulnerability (rare)',150000,4,'DMG']]),
 ...mkI('magic',[
-['Shield +1 (rare)',400000,4,'DMG'],['Javelin of Lightning (uncommon)',40000,3,'DMG'],
+['Shield +1 (rare)',400000,4,'DMG'],['Javelin of Lightning (uncommon)',100000,3,'DMG'],
 ['Boots of Speed (rare)',400000,4,'DMG'],['Mantle of Spell Resistance (rare)',600000,4,'DMG'],
-['Gloves of Missile Snaring (uncommon)',40000,3,'DMG'],['Ring of Evasion (rare)',400000,4,'DMG'],
-['Spell-Refueling Ring (rare)',400000,4,'TCE'],['Periapt of Proof against Poison (rare)',400000,4,'DMG'],
-['Gem of Seeing (rare)',400000,4,'DMG'],['Periapt of Wound Closure (uncommon)',40000,3,'DMG'],
-['Ring of Mind Shielding (uncommon)',40000,3,'DMG'],['Necklace of Adaptation (uncommon)',40000,3,'DMG'],
-['All-Purpose Tool +1 (uncommon)',100000,3,'TCE'],['Moon Sickle +1 (uncommon)',100000,3,'TCE'],
-['Wand of Web (uncommon)',40000,3,'DMG'],['Cube of Force (rare)',400000,4,'DMG'],
+['Gloves of Missile Snaring (uncommon)',80000,3,'DMG'],['Ring of Evasion (rare)',400000,4,'DMG'],
+['Spell-Refueling Ring (rare)',250000,4,'TCE'],['Periapt of Proof against Poison (rare)',400000,4,'DMG'],
+['Gem of Seeing (rare)',400000,4,'DMG'],['Periapt of Wound Closure (uncommon)',80000,3,'DMG'],
+['Ring of Mind Shielding (uncommon)',80000,3,'DMG'],['Necklace of Adaptation (uncommon)',40000,3,'DMG'],
+['All-Purpose Tool +1 (uncommon)',80000,3,'TCE'],['Moon Sickle +1 (uncommon)',80000,3,'TCE'],
+['Wand of Web (uncommon)',100000,3,'DMG'],['Cube of Force (rare)',400000,4,'DMG'],
 ['Portable Hole (rare)',400000,4,'DMG'],['Figurine of Wondrous Power, Bronze Griffon (rare)',400000,4,'DMG'],
-['Folding Boat (rare)',400000,4,'DMG'],['Rope of Entanglement (rare)',400000,4,'DMG'],
-['Keoghtom\'s Ointment (uncommon)',40000,3,'DMG'],['Dust of Disappearance (uncommon)',40000,3,'DMG'],
-['Medallion of Thoughts (uncommon)',40000,3,'DMG'],['Helm of Comprehending Languages (uncommon)',40000,3,'DMG']])];
+['Folding Boat (rare)',250000,4,'DMG'],['Rope of Entanglement (rare)',300000,4,'DMG'],
+['Keoghtom\'s Ointment (uncommon)',80000,3,'DMG'],['Dust of Disappearance (uncommon)',100000,3,'DMG'],
+['Medallion of Thoughts (uncommon)',40000,3,'DMG'],['Helm of Comprehending Languages (uncommon)',80000,3,'DMG']])];
 // ---- EDIT HERE: cities and shops -----------------------------------
 // To add a city: copy the Amox block below, change the name, and fill in
 // its shops. Only shops that stock magic items or magic potions are shown.
@@ -146,7 +146,7 @@ const CITIES=[
 ['Silverthal Apothecary',"Merchant's Quarter",'Elven herbs, tinctures, draughts',['potion','gear'],'potion|elixir|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|secrets|brooch|keoghtom|dust of disappearance|moon sickle|periapt of wound'],
 ["Adler's Fine Cloth","Merchant's Quarter",'Tailors to half the Hill',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak|boots of speed|mantle|gloves of'],
 ['Geargrind Curios',"Merchant's Quarter",'Gnome clockwork and curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of pyro|wand of magic|mizzium|portable hole|figurine|broom|all-purpose'],
-['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon|^armor|flame|vorpal|sun blade|sentinel|mithral|adamantine|gauntlets|shield \\+1|javelin'],
+['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon \\+[12]|^armor \\+1|flame|sun blade|sentinel|mithral|adamantine|gauntlets|shield \\+1|javelin'],
 ['Moonbrook Maps and Books',"Merchant's Quarter",'Charts, travel accounts, plays',['gear'],'spellbook|ink|paper|book','scroll|enduring|secrets|medallion|helm of comprehending'],
 ['The Gilded Ledger',"Merchant's Quarter",'Upscale inn for traders',['food','lodging'],'meal|wine|modest|comfort|wealthy|aristo|stabl',''],
 ['The Mermaids Tail','Warehouse District','Dock tavern; Tamsin sells gossip',['food','lodging'],'ale|meal|wine|poor|modest|stabl',''],
@@ -174,7 +174,7 @@ const CITIES=[
 ['Hearthside Bakery','The Commons','Halfling baker Brin sells dense rye loaves, cheese, and meals',['food'],'bread|cheese|meal|ration',''],
 ['Commons General Store','The Commons','Olivar sells everyday goods for the road and the home',['food','gear','potion'],'ration|bread|cheese|meat|ale|waterskin|bedroll|backpack|rope|torch|tinder|mess|blanket|clothes, common|lantern|oil|potion of healing|antitoxin',''],
 ['The Second Chance','The Commons','Pawnshop run by Silas, a thin man',['gear','weapon','armor'],'dagger|shortsword|club|mace|handaxe|spear|quarterstaff|leather|hide|shield|lock|thieves|crowbar|manacles|spyglass','cloak|boots of elven|bag of|goggles|rope of climbing|slippers|gloves'],
-['Emberforge Smithy','The Merchant Ring','Dwarven smith Durnan runs a forge',['weapon','armor'],'','weapon +|armor +|mithral|adamantine|flame tongue|sentinel|gauntlets|sun blade'],
+['Emberforge Smithy','The Merchant Ring','Dwarven smith Durnan runs a forge',['weapon','armor'],'','weapon \\+[12]|armor \\+1|mithral|adamantine|flame tongue|sentinel|gauntlets|sun blade'],
 ['Silverleaf Apothecary','The Merchant Ring','Elven apothecary run by Alyra',['potion','gear'],'potion|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|brooch'],
 ['The Needle','The Merchant Ring','Tailor Maren sells clothes, blankets, tents, and bedrolls',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak'],
 ['The Promenade Market','The Merchant Ring','Open-air market on the promenade, run by a market warden',['food','gear'],'ration|bread|cheese|meat|ale|wine|meal|rope|torch|waterskin|bedroll|backpack|clothes, common|mess',''],
