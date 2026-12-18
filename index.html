@@ -83,6 +83,10 @@ footer a:hover{text-decoration:underline;opacity:1}
 }
 
 @media(max-width:700px){#topbar.open a.on:not(.brand){background:var(--accent,var(--ac));color:var(--panel);border-color:var(--accent,var(--ac))}}
+
+@media(max-width:700px){
+ #topbar.open a.on:not(.brand),#topbar.open a:not(.brand):active,#topbar.open a:not(.brand):focus-visible{background:#ff9040;color:#211a16;border-color:#ff9040}
+}
 </style></head><body>
 <nav id="topbar"><a class="brand on" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <main>
