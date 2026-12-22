@@ -19,7 +19,7 @@ h1 span{font-size:14px;color:var(--mu);font-weight:400}
 main{padding:12px;max-width:880px;margin:0 auto;position:relative;z-index:1}
 .card{background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:12px 14px;margin-bottom:10px}
 .card h2{margin:0 0 6px;font-size:17px;color:var(--ac)}
-table{width:100%;border-collapse:collapse}th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--ac);font-size:13px}td:first-child{font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th:nth-child(1),td:nth-child(1){width:22%}th:nth-child(2),td:nth-child(2){width:43%}th:nth-child(3),td:nth-child(3){width:35%}th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--ac);font-size:13px}td:first-child{font-weight:700;white-space:nowrap}
 
 /* Mobile and tablet touch pass */
 @media(max-width:900px){
@@ -92,5 +92,5 @@ const GODS=[
 ["Umbra","Goddess of Secrets","Lawful Evil / Neutral Evil","keeper"]
 ];
 const table=side=>`<table><tr><th>God<th>Domain<th>Alignment</tr>${GODS.filter(g=>g[3]===side).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<tr><td>${esc(g[0])}<td>${esc(g[1])}<td>${esc(g[2])}</tr>`).join('')}</table>`;
-$('list').innerHTML=`<div class=card><h2>Keepers of the Loop</h2>${table('keeper')}</div><div class=card><h2>Breakers of the Loop</h2>${table('breaker')}</div>`;
+$('list').innerHTML=`<div class=card><h2>Breakers of the Loop</h2>${table('breaker')}</div><div class=card><h2>Keepers of the Loop</h2>${table('keeper')}</div>`;
 </script><script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script></body></html>
